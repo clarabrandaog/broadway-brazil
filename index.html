@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Broadway to Brazil</title>
+  <meta name="description" content="How long Anglophone musicals took to reach a Brazilian stage, 1962 to 2026.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="masthead">
+    <p class="kicker">Anglophone musicals on Brazilian stages, 1962–2026</p>
+    <h1>Broadway to Brazil</h1>
+    <p class="dek">
+      Of 146 musicals first staged on Broadway, Off-Broadway, the West End or in Australia, 127 have opened in Brazil
+      and 19 more were announced but never opened. These charts measure how long each one took to cross.
+    </p>
+    <p class="byline">By Clara Brandão, a Brazilian theatre worker in New York, looking at both ends of the route.</p>
+  </header>
+
+  <main>
+    <nav class="views" aria-label="Views">
+      <button type="button" class="view-tab" data-view="shores" aria-pressed="true">Two shores</button>
+      <button type="button" class="view-tab" data-view="lag" aria-pressed="false">The lag</button>
+      <button type="button" class="view-tab" data-view="producers" aria-pressed="false">Who brings them</button>
+    </nav>
+
+    <section class="view-intro" id="intro-shores">
+      <h2>Two shores</h2>
+      <p>
+        Each line joins a show's original opening, on the top line, to its first Brazilian production, on the bottom
+        line. A steep line means a short wait; a line that leans far to the right means decades.
+        Before 1999 Brazil staged few of these shows, and mostly recent hits. After 1999 it staged far more,
+        including many older shows, which made the typical wait longer.
+      </p>
+    </section>
+
+    <section class="view-intro" id="intro-lag" hidden>
+      <h2>The lag</h2>
+      <p>
+        Each mark is one show, placed by the year it first opened in Brazil and how many years it had waited.
+        The grey lines are the median wait in each period, with a band for the middle half of shows.
+        Before 1999 the typical wait was 4 years. From 1999 to 2009 it jumped to 17, as producers brought over
+        established older titles. Since 2010 it has come down to 11, while the number of crossings grew from 16 to 95.
+      </p>
+      <p class="caveat">
+        1999 is drawn as a reference date for the start of licensed replica productions. The data does not yet
+        record which productions were replicas, so this chart cannot test that per show.
+      </p>
+    </section>
+
+    <section class="view-intro" id="intro-producers" hidden>
+      <h2>Who brings them</h2>
+      <p>
+        The same shows, in rows by who produced the first Brazilian run or by the city where it opened, placed by
+        years waited. The producer is recorded for only 54 of the 146 first productions, so the biggest row is the
+        unknown one. Among the known, Atelier de Cultura and Barho Produções brought six shows each and T4F five,
+        with two more announced. Where the city is known, São Paulo hosted 51 of the 67 openings.
+      </p>
+      <p class="caveat">
+        A co-production appears in each partner's row. The short vertical line in a row marks its median wait,
+        drawn when the row has at least three opened shows.
+      </p>
+      <div class="segmented" role="group" aria-label="Group rows by">
+        <span class="basis-label">Group by</span>
+        <button type="button" data-group="producer" aria-pressed="true">Producer</button>
+        <button type="button" data-group="city" aria-pressed="false">City</button>
+      </div>
+    </section>
+
+    <form class="filters" aria-label="Filters" onsubmit="return false">
+      <label>Opened in
+        <select id="f-decade"></select>
+      </label>
+      <label>City
+        <select id="f-city"></select>
+      </label>
+      <label>Origin
+        <select id="f-venue"></select>
+      </label>
+      <div class="basis" role="group" aria-label="Measure the wait from">
+        <span class="basis-label">Wait from</span>
+        <button type="button" data-basis="origin" aria-pressed="true">Original run</button>
+        <button type="button" data-basis="first_staged" aria-pressed="false">First staging</button>
+      </div>
+      <button type="button" id="f-reset" class="reset">Reset</button>
+    </form>
+
+    <div class="legend" aria-label="Legend">
+      <span class="key"><svg width="22" height="10" aria-hidden="true"><line class="key-line venue-broadway" x1="1" y1="9" x2="21" y2="1"/></svg>Broadway</span>
+      <span class="key"><svg width="22" height="10" aria-hidden="true"><line class="key-line venue-off-broadway" x1="1" y1="9" x2="21" y2="1"/></svg>Off-Broadway</span>
+      <span class="key"><svg width="22" height="10" aria-hidden="true"><line class="key-line venue-west" x1="1" y1="9" x2="21" y2="1"/></svg>West End &amp; elsewhere</span>
+      <span class="key"><svg width="26" height="10" aria-hidden="true"><line class="key-line ghost" x1="1" y1="9" x2="17" y2="3"/><circle class="key-ghost" cx="21" cy="5" r="3.5"/></svg>Announced, never opened</span>
+      <span class="key-sep" aria-hidden="true"></span>
+      <span class="key"><svg width="14" height="10" aria-hidden="true"><circle class="key-exact" cx="7" cy="5" r="3"/></svg>Month or day known</span>
+      <span class="key"><svg width="18" height="10" aria-hidden="true"><rect class="key-year" x="1" y="2.5" width="16" height="5" rx="2.5"/></svg>Only the year known</span>
+    </div>
+
+    <figure class="chart-figure">
+      <div id="chart" class="chart"></div>
+      <figcaption id="count" class="count"></figcaption>
+    </figure>
+
+    <section class="periods" id="periods" aria-label="Median wait by period of Brazilian opening"></section>
+
+    <details class="table-view">
+      <summary>Show the data as a table</summary>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Show</th><th>Brazilian title</th><th>Origin</th><th>Brazil</th><th>City</th><th>Producer</th><th>Years waited</th></tr>
+          </thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+    </details>
+  </main>
+
+  <footer class="colophon">
+    <h2>About the data</h2>
+    <p>
+      Coverage runs from 1962 to December 2026. No complete record of Brazilian productions exists; this list was
+      assembled from the sources below, and building that record is the subject of my thesis. Expect gaps, especially
+      before 2016, when city, theatre and producer are often not recorded.
+    </p>
+    <p>
+      <strong>Origin</strong> is the first full commercial English-language run. <strong>First staging</strong> counts
+      any earlier staging, such as tryouts or non-English premieres. Years waited are whole years. Dates are shown only
+      as precisely as they are known: a year, a month or a day.
+    </p>
+    <h3>Sources</h3>
+    <ul>
+      <li>Cardoso/Barea list of musicals in Brazil, <a href="https://abroadwayeaqui.com.br/lista-dos-musicais-no-brasil-1950-ate-hoje/">A Broadway é Aqui</a></li>
+      <li>Cardoso, Fernandes and Cardoso Filho, <a href="https://revistas.ufg.br/musica/article/view/42982"><cite>Música Hodie</cite>, 2016</a></li>
+      <li>A Broadway é Aqui news and yearly agendas, 2016–2026</li>
+      <li>BroadwayWorld Brazil</li>
+      <li>Origin years checked against Wikipedia production lists and IBDB</li>
+    </ul>
+    <p class="small">Final project, Data Visualization, MFA Design and Technology, Parsons School of Design, 2026. Built with D3.</p>
+  </footer>
+
+  <div id="tooltip" class="tooltip" role="dialog" aria-live="polite" hidden></div>
+
+  <script src="lib/d3.v7.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
