@@ -54,3 +54,21 @@
 
 .g-playbill-card { fill: var(--surface-2); stroke: var(--rule-strong); stroke-width: 1; }
 .g-playbill-label { font: 13px var(--sans); letter-spacing: 0.06em; text-transform: uppercase; fill: var(--ink-3); text-anchor: middle; }
+
+/* Story chart, arcs: one arc per show, from its home opening to Brazil */
+.g-show-arc-line { fill: none; stroke-width: 1.25; stroke-linecap: round; stroke-opacity: 0.75; transition: stroke-opacity 0.3s, stroke-width 0.15s; }
+.g-show-arc.venue-broadway .g-show-arc-line { stroke: var(--broadway); }
+.g-show-arc.venue-off-broadway .g-show-arc-line { stroke: var(--off-broadway); }
+.g-show-arc.venue-west .g-show-arc-line { stroke: var(--west); }
+.g-show-arc-origin { fill: var(--surface); stroke: var(--ink-3); stroke-width: 1; transition: opacity 0.3s; }
+.g-show-arc.is-off .g-show-arc-line { stroke-opacity: 0.1; }
+.g-show-arc.is-off .g-show-arc-origin { opacity: 0.15; }
+.g-arcs.has-focus .g-show-arc:not(.is-focus) .g-show-arc-line { stroke-opacity: 0.08; }
+.g-arcs.has-focus .g-show-arc:not(.is-focus) .g-show-arc-origin { opacity: 0.15; }
+.g-show-arc.is-focus .g-show-arc-line { stroke-width: 2.75; stroke-opacity: 1; }
+.g-show-arc.is-focus .g-show-arc-origin { stroke: var(--ink); stroke-width: 1.5; }
+/* A show announced for Brazil and still waiting: dashed, in the ghost colour, up to today. */
+.g-show-arc.is-waiting .g-show-arc-line { stroke: var(--ghost); stroke-dasharray: 3 3; stroke-opacity: 0.9; }
+.g-thumbs { pointer-events: none; }
+.g-thumb-leader { stroke: var(--ink-3); stroke-width: 1; }
+.g-thumb-label { font: 8px var(--sans); letter-spacing: 0.02em; text-transform: uppercase; fill: var(--ink-2); text-anchor: middle; }

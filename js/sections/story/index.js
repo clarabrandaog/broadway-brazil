@@ -7,13 +7,14 @@ import { renderStepCards } from "../../components/step-cards.js";
 import { onScrollFrame, onWidthChange } from "../../lib/motion.js";
 import { initIntro } from "../intro.js";
 import { SCENES, FALLBACK, BEFORE } from "./scenes.js";
+import { renderStoryLegend } from "./legend.js";
 
 // The chart's height: on phones the cards scroll over the chart, so it can
 // use most of the screen.
 function chartHeight(width) {
   return width < 600
     ? Math.max(360, Math.round(window.innerHeight * 0.7))
-    : Math.max(320, Math.min(window.innerHeight - 64, width * 0.9));
+    : Math.max(320, Math.min(window.innerHeight - 110, width * 1.2)); // room under it for the key
 }
 
 // Which phase of a step's scene is showing: progress runs from 0 when the
@@ -45,6 +46,8 @@ export function initStory(copy, crossings) {
   const stepEls = renderStepCards(stepsEl, steps, (n) => !!SCENES[n]?.phases);
   const stepEl = (n) => stepEls.find((el) => +el.dataset.step === n);
 
+  const legend = renderStoryLegend(graphic.querySelector(".story-legend"), { onFocus: (key) => chart?.focusVenue(key) });
+
   let chart = null;
   let activeStep = null;
   let activePhase = null;
@@ -70,6 +73,7 @@ export function initStory(copy, crossings) {
     activePhase = phaseOf(base, stepEl(n));
     const scene = activePhase === null ? base : { ...base, ...base.phases[activePhase] };
     ensureChart().scene(scene);
+    legend.update(chart.venueCounts());
     graphic.classList.toggle("is-faded", !!scene.fade);
     // The colour legend waits until the pile starts: one show needs no key.
     graphic.classList.toggle("no-legend", scene.layout === "one");

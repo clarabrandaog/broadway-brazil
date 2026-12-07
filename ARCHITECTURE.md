@@ -43,15 +43,17 @@ The words live in `copy.md`, the data in `data/*.json`, and the pictures in `ima
 - `charts/story-chart/` is the chart behind the story:
   - `index.js` animates between scenes.
   - `geometry.js` holds the sizes and scales.
-  - `layouts.js` places the marks for the pile, wait and cities layouts.
-  - `layers.js` draws the axis, count, city labels and notes.
+  - `layouts.js` places the marks for the pile, arcs, wait and cities layouts. The wait layout (dots at the height of their wait) is not used by any step at the moment; it is kept for later.
+  - `layers.js` draws the axis, count, city labels, notes and the arcs.
   - `first-show.js` draws the arc in step 1.
-  - `playbill.js` draws the playbill.
+  - `playbill.js` draws the large playbill: My Fair Lady's, and the one that appears when you hover over an arc.
+  - `thumbs.js` draws playbills on the arcs: the labelled show's of a step (Kiss Me, Kate; Elvis) large, in a band kept free at the top of the chart, with a line down to its arc; the one under the pointer smaller, on its arc.
 
 ## Where to change things
 
 - **Text:** edit `copy.md`.
 - **What the chart shows at each story step:** edit `js/sections/story/scenes.js`.
+- **The story's colour key** (under the chart, with each step's counts; pointing at a venue picks out its shows): `js/sections/story/legend.js`. The explorer keeps the plain `legend.js` component.
 - **Timing of the intro:** edit the `T` table at the top of `js/sections/intro.js`.
 - **Pictures:** add the file to `images/` and set its `src` in `js/config/images.js`.
 - **Colours:** edit `css/base.css`. Every other stylesheet uses its variables.

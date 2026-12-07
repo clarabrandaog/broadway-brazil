@@ -17,7 +17,41 @@ function fill(template, ...values) {
   return esc(template).replace(/…/g, () => (i < values.length ? `<strong>${esc(values[i++])}</strong>` : "…"));
 }
 
-export function crossingCard(c, basis) {
+// Short names for the sites most sources come from; others show their domain.
+const SITE_NAMES = {
+  "abroadwayeaqui.com.br": "A Broadway é Aqui",
+  "mcdb.musicalcast.com.br": "MCDb",
+  "broadwayworld.com": "BroadwayWorld",
+  "en.wikipedia.org": "Wikipedia",
+};
+
+function siteName(url) {
+  try {
+    const host = new URL(url).hostname.replace(/^www\./, "");
+    return SITE_NAMES[host] || host;
+  } catch {
+    return null; // not a web address, e.g. "user-supplied poster"
+  }
+}
+
+// Sources in one line: short site names, each a link. A site cited twice is numbered.
+function sourcesLine(sources) {
+  const seen = new Map();
+  const items = sources.map((s) => {
+    const name = siteName(s.url);
+    if (!name) return `<span title="${esc(s.label)}">${esc(s.url || s.label)}</span>`;
+    const n = (seen.get(name) || 0) + 1;
+    seen.set(name, n);
+    const text = n > 1 ? `${name} ${n}` : name;
+    return `<a href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.label)}">${esc(text)}</a>`;
+  });
+  return items.length ? `<p class="tt-sources"><span>${esc(UI.tooltip[9])}:</span> ${items.join(" · ")}</p>` : "";
+}
+
+// Hover shows the short card: where it came from, both titles and the wait.
+// Click pins the full card: dates, city, theatre, producer, later
+// productions and the sources.
+export function crossingCard(c, basis, { full = false } = {}) {
   const T = UI.tooltip;
   const lag = lagOf(c, basis);
   const startYear = originOf(c, basis);
@@ -30,9 +64,12 @@ export function crossingCard(c, basis) {
     ? `<p class="tt-wait"><strong>${lag}</strong> ${esc(waitLabel)}</p>`
     : `<p class="tt-wait tt-ghost">${fill(T[6], formatDate(c.announced), NOW_YEAR - startYear)}</p>`;
 
-  const sources = c.sources
-    .map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a></li>`)
-    .join("");
+  const head = `
+    <p class="tt-kicker">${esc(c.venue)}, ${startYear}</p>
+    <h3 class="tt-title">${esc(c.title)}</h3>
+    <p class="tt-pt">${esc(c.titlePt)}</p>
+    ${wait}`;
+  if (!full) return head;
 
   const later = c.later.length
     ? `<p class="tt-later">${esc(T[7])}: ${c.later.map((p) => esc(p.opened ? p.opened.slice(0, 4) : "—")).join(", ")}</p>`
@@ -40,10 +77,7 @@ export function crossingCard(c, basis) {
 
   return `
     <button class="tt-close" type="button" aria-label="Close">×</button>
-    <p class="tt-kicker">${esc(c.venue)}, ${startYear}</p>
-    <h3 class="tt-title">${esc(c.title)}</h3>
-    <p class="tt-pt">${esc(c.titlePt)}</p>
-    ${wait}
+    ${head}
     <dl>
       ${c.status === "opened" ? row(T[0], formatDate(c.opened)) : ""}
       ${row(T[1], c.city === "Unknown" ? null : c.city)}
@@ -51,6 +85,5 @@ export function crossingCard(c, basis) {
       ${row(T[3], c.producer)}
     </dl>
     ${later}
-    <ul class="tt-sources">${sources}</ul>
-    <p class="tt-hint">${esc(T[8])}</p>`;
+    ${sourcesLine(c.sources)}`;
 }

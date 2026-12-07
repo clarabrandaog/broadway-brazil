@@ -106,7 +106,7 @@ export function renderShores(container, crossings, { basis = "origin" } = {}) {
     box: { x: 0, y: yTop - 12, width, height: yBot - yTop + 24 },
     find,
     highlight: focusHighlighter(lines, g),
-    html: (d) => crossingCard(d.c, basis),
+    html: (d, full) => crossingCard(d.c, basis, { full }),
   });
 
   const api = {

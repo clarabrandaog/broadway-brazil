@@ -133,7 +133,7 @@ export function renderProducers(container, crossings, { basis = "origin", group 
     box: { x: labelW, y: m.top - 10, width: width - labelW, height: height - m.top - m.bottom + 20 },
     find: finder.find,
     highlight: focusHighlighter(marks, g, { same: (a, b) => a.c === b.c, raise: false }),
-    html: (d) => crossingCard(d.c, basis),
+    html: (d, full) => crossingCard(d.c, basis, { full }),
   });
 
   const api = {

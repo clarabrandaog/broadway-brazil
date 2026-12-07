@@ -71,3 +71,72 @@ export function layoutCities(shows, geo) {
   }
   return rows;
 }
+
+// Every show as an arc, like the first scene: from the year it opened at
+// home to the year it opened in Brazil. The arc's height grows with its
+// width, so longer waits rise higher. The mark sits at the Brazilian end.
+// Sets d.arc = { x0, x1, y0, h } and the note anchor at the arc's top.
+// Returns the scale and year ticks for the axis.
+export const ARC_YEARS = [1930, 2027];
+const ARC_TICKS = {
+  wide: [1930, 1940, 1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020, 2026],
+  narrow: [1930, 1960, 2000, 2026],
+};
+const ARC_HEADROOM = 56; // room above the tallest arc for the period labels
+
+// Year labels for a zoomed-in range: every 2 years (4 on phones), and the last year.
+function zoomTicks([from, to], narrow) {
+  const every = narrow ? 4 : 2;
+  const ticks = d3.range(Math.ceil(from / every) * every, to, every).filter((t) => t < to - 1 - every / 2);
+  return [...ticks, to - 1];
+}
+
+// `years` zooms in on a range, e.g. [2007, 2027]: arcs keep their shape, so
+// short waits grow wider and taller, unless the longest shown arc would no
+// longer fit, in which case all flatten together.
+// `ceiling`: the highest y an arc may reach (to keep a band free at the top).
+export function layoutArcs(shows, geo, years = ARC_YEARS, ceiling = 0) {
+  const { width, m, base, narrow } = geo;
+  const range = [m.left, width - m.right];
+  const full = d3.scaleLinear().domain(ARC_YEARS).range(range);
+  const xa = d3.scaleLinear().domain(years).range(range);
+  const rr = narrow ? 2.5 : 3;
+  const y0 = base - rr - 1;
+  // One shape for every arc: height in proportion to width, scaled so the
+  // longest wait just fits under the headroom. (The curve peaks at 3/4 of h.)
+  const room = (y0 - Math.max(m.top + ARC_HEADROOM, ceiling)) / 0.75;
+  const span = (scale) => (d) => scale(d.year + 0.5) - scale(d.c.originYear + 0.5);
+  const kFull = room / d3.max(shows, span(full));
+  const shown = shows.filter((d) => d.shown);
+  const kShown = shown.length ? room / Math.max(1, d3.max(shown, span(xa))) : kFull;
+  const k = Math.min(kFull, kShown);
+  for (const d of shows) {
+    const x0 = xa(d.c.originYear + 0.5);
+    const x1 = xa(d.year + 0.5);
+    d.arc = { x0, x1, y0, h: (x1 - x0) * k };
+    d.tx = x1;
+    d.ty = d.shown ? y0 : m.top - 10;
+    setCircle(d, rr);
+    d.noteX = (x0 + x1) / 2;
+    d.noteY = y0 - 0.75 * d.arc.h;
+  }
+  const isFull = years[0] === ARC_YEARS[0] && years[1] === ARC_YEARS[1];
+  const ticks = isFull ? (narrow ? ARC_TICKS.narrow : ARC_TICKS.wide) : zoomTicks(years, narrow);
+  return { xs: xa, ticks };
+}
+
+// Points along an arc, about every 5px, for finding the arc nearest the pointer.
+export function arcPath({ x0, x1, y0, h }) {
+  return `M${x0},${y0} C${x0},${y0 - h} ${x1},${y0 - h} ${x1},${y0}`;
+}
+
+export function arcSamples(d) {
+  const { x0, x1, y0, h } = d.arc;
+  const n = Math.max(8, Math.ceil((x1 - x0 + 1.5 * h) / 5));
+  return d3.range(n + 1).map((i) => {
+    const t = i / n;
+    const u = 1 - t;
+    // Cubic Bézier with control points straight above each end.
+    return { d, x: u * u * u * x0 + 3 * u * t * (u * x0 + t * x1) + t * t * t * x1, y: y0 - 3 * u * t * h };
+  });
+}

@@ -110,6 +110,10 @@
 .iqr { fill: var(--ink); fill-opacity: 0.05; }
 .median { stroke: var(--ink-2); stroke-width: 2; stroke-linecap: round; }
 .median-label { font: 600 18px var(--serif); fill: var(--ink); text-anchor: middle; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.median-label, .median-kicker { transition: opacity 0.4s; }
+.median-label.is-dim, .median-kicker.is-dim { opacity: 0.35; }
+/* One period picked out while the story scrolls (components/median-bands.js) */
+.period-focus { fill: var(--ink); fill-opacity: 0.035; stroke: var(--ink-2); stroke-width: 1; }
 .median-kicker { font: 11px var(--sans); letter-spacing: 0.04em; text-transform: uppercase; fill: var(--ink-2); text-anchor: middle; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
 
 /* Show marks: dot, year capsule, ghost ring (components/show-mark.js) */
@@ -196,10 +200,10 @@ td:last-child, th:last-child { text-align: right; font-variant-numeric: tabular-
 .tooltip dd { margin: 0; }
 .tt-missing { color: var(--ink-3); font-style: italic; }
 .tt-later { margin-top: 6px !important; color: var(--ink-2); }
-.tt-sources { margin: 8px 0 0; padding: 0; list-style: none; font-size: 12px; }
-.tt-sources li + li { margin-top: 2px; }
-.tt-hint { margin-top: 6px !important; font-size: 11px; color: var(--ink-3); }
-.is-pinned .tt-hint { display: none; }
+.tooltip .tt-sources { margin-top: 8px; font-size: 12px; color: var(--ink-2); }
+.tt-sources a { color: var(--ink); white-space: nowrap; }
+/* The short hover card ends at the wait: no rule under it. */
+.tt-wait:last-child { margin-bottom: 0 !important; padding-bottom: 0; border-bottom: 0; }
 
 /* Small screens */
 @media (max-width: 640px) {

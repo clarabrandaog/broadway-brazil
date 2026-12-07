@@ -41,9 +41,16 @@ export const INTRO_PICTURES = {
   ],
 };
 
-// Story chart, step 1: the playbill of the first show. Here `src` is a full
-// path, e.g. "images/playbills/my-fair-lady.jpg".
-export const STORY_PLAYBILL = {
-  src: null,
-  label: ["Playbill", "My Fair Lady"],
+// Story chart: the playbill of each show, shown large for the first show
+// and on hover over an arc. Folder: images/playbills/
+// Add a show by its id in data/shows.json, e.g. "my-fair-lady": "my-fair-lady.jpg".
+// A show with no file here gets a placeholder with its title.
+export const SHOW_PLAYBILLS = {
+  folder: "images/playbills/",
+  byId: {},
 };
+
+export function playbillFor(id) {
+  const file = SHOW_PLAYBILLS.byId[id];
+  return file ? SHOW_PLAYBILLS.folder + file : null;
+}

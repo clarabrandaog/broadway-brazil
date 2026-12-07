@@ -7,8 +7,9 @@ import { showTooltip, pinTooltip, hideTooltip, isPinned } from "./tooltip.js";
 // box: the area that listens, in SVG units.
 // find([x, y], pointerType) -> item or null
 // highlight(item or null)
-// html(item) -> tooltip content
-export function attachHover(svg, { box, find, highlight, html }) {
+// html(item, full) -> tooltip content: short on hover, full when pinned
+// avoid() -> screen rectangles the tooltip must never cover (optional)
+export function attachHover(svg, { box, find, highlight, html, avoid = () => [] }) {
   let active = null;
   let pinnedItem = null;
 
@@ -25,7 +26,7 @@ export function attachHover(svg, { box, find, highlight, html }) {
       if (event.pointerType === "touch" || isPinned()) return;
       const item = find(d3.pointer(event, svg.node()), event.pointerType);
       set(item);
-      if (item) showTooltip(html(item), event.clientX, event.clientY);
+      if (item) showTooltip(html(item, false), event.clientX, event.clientY, avoid(), html(item, true));
       else hideTooltip(false);
     })
     .on("pointerleave", () => {
@@ -43,7 +44,7 @@ export function attachHover(svg, { box, find, highlight, html }) {
       }
       pinnedItem = item;
       set(item);
-      pinTooltip(html(item), event.clientX, event.clientY, () => {
+      pinTooltip(html(item, true), event.clientX, event.clientY, avoid(), () => {
         pinnedItem = null;
         set(null);
       });

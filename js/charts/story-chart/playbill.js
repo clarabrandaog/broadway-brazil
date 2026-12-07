@@ -1,27 +1,54 @@
-// A playbill inside the story chart: large and alone, or small and resting
-// on the arc. A labelled placeholder until an image is set in config/images.js.
+// The first show's playbill in the story chart. A labelled placeholder
+// until an image is set in config/images.js.
+//   setShow(crossing)         which show's playbill
+//   move(state, arc, height)  "large" and alone, "arc" resting on the arc,
+//                             or null (hidden)
+// (Playbills on the other arcs are thumbnails: see thumbs.js.)
+
+import { playbillFor } from "../../config/images.js";
 
 const PW = 200;
 const PH = 300;
 
-// Returns { move(state, geo, arc) } where state is "large", "arc" or null (hidden).
-export function createPlaybill(svg, geo, { src, label }, { reduced, dur }) {
+// Split a title into short lines for the placeholder.
+function wrap(text, max = 16) {
+  const lines = [];
+  for (const word of text.split(/\s+/)) {
+    const last = lines[lines.length - 1];
+    if (last && (last + " " + word).length <= max) lines[lines.length - 1] = `${last} ${word}`;
+    else lines.push(word);
+  }
+  return lines.slice(0, 4);
+}
+
+export function createPlaybill(svg, geo, { reduced, dur }) {
   const { width, base, m, height } = geo;
   const g = svg.append("g").attr("class", "g-playbill").style("opacity", 0)
     .attr("transform", `translate(${width / 2},${(m.top + base) / 2}) scale(0.6)`);
-  if (src) {
-    g.append("image").attr("href", src).attr("x", -PW / 2).attr("y", -PH / 2)
-      .attr("width", PW).attr("height", PH).attr("preserveAspectRatio", "xMidYMid slice");
-  } else {
+  let showId = null;
+
+  // What the playbill shows: the image for a show, or a placeholder with its title.
+  function setShow(c) {
+    if (c.id === showId) return;
+    showId = c.id;
+    g.selectAll("*").remove();
+    const src = playbillFor(c.id);
+    if (src) {
+      g.append("image").attr("href", src).attr("x", -PW / 2).attr("y", -PH / 2)
+        .attr("width", PW).attr("height", PH).attr("preserveAspectRatio", "xMidYMid slice");
+      return;
+    }
     g.append("rect").attr("class", "g-playbill-card").attr("x", -PW / 2).attr("y", -PH / 2)
       .attr("width", PW).attr("height", PH).attr("rx", 4);
-    label.forEach((line, i) => g.append("text").attr("class", "g-playbill-label").attr("y", -6 + i * 20).text(line));
+    const lines = ["Playbill", ...wrap(c.title)];
+    const top = -6 - ((lines.length - 2) * 20) / 2;
+    lines.forEach((line, i) => g.append("text").attr("class", "g-playbill-label").attr("y", top + i * 20).text(line));
   }
 
   let current = null;
   const at = (p) => `translate(${p.x},${p.y}) scale(${p.k})`;
 
-  // arc: { cx, apex } from drawArc; arcHeight: the playbill's height there.
+  // The first scene. arc: { cx, apex } from drawArc; arcHeight: the playbill's height there.
   function move(state, arc, arcHeight) {
     let p = null;
     if (state === "large") {
@@ -45,5 +72,6 @@ export function createPlaybill(svg, geo, { src, label }, { reduced, dur }) {
     }
     current = p ? state : null;
   }
-  return { move };
+
+  return { setShow, move };
 }

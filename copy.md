@@ -52,7 +52,7 @@ Chart: One big dot, My Fair Lady, on a zoomed-in timeline, with an arc from New 
 
 ### Step 2: Few, and fast
 
-Until 1999, only ⟨16⟩ other musicals from Broadway and London had also opened on Brazil. Most were recent hits, and they came quickly: *Hello, Dolly!* in ⟨2⟩ year, *Jesus Christ Superstar* in ⟨1⟩, *Hair* in ⟨2⟩. The typical wait then was ⟨3⟩ years. At that time, the rights aquisition process was done by producers traveling to New York to negotiate rights directly with Broadway producers, authors, and agencies. These contracts granted liberties to translate and culturally adapt books or lyrics, and to develop original sets.
+Until 1999, only ⟨20⟩ other musicals from Broadway and London had also opened on Brazil. Most were recent hits, and they came quickly: *Hello, Dolly!* in ⟨2⟩ year, *Jesus Christ Superstar* in ⟨1⟩, *Hair* in ⟨2⟩. The typical wait then was ⟨3⟩ years. At that time, the rights aquisition process was done by producers traveling to New York to negotiate rights directly with Broadway producers, authors, and agencies. These contracts granted liberties to translate and culturally adapt books or lyrics, and to develop original sets.
 
 Chart: The shows that opened before 2000 drop in and pile up by year. My Fair Lady stays outlined.
 
@@ -72,7 +72,7 @@ Chart: The 2000–2009 shows join the pile, lit.
 
 ### Step 5: The boom
 
-Since 2010, 87 of these musicals have opened in Brazil, more than in the previous five decades put together. The replica model was established as the premium model for large-scale productions for guarateed classics, a safer bet.
+Since 2010, ⟨88⟩ of these musicals have opened in Brazil, more than in the previous five decades put together. The replica model was established as the premium model for large-scale productions for guarateed classics, a safer bet.
 
 Chart: Every show piled by the year it opened in Brazil. The shows since 2010 are lit.
 
@@ -82,30 +82,60 @@ Here each show is a dot: the year it opened in Brazil, and how many years it had
 
 Chart: Each dot rises to the height of its wait. The typical wait for each period is drawn as a line.
 
-### Step 7: Brazil is staging the classics
+### Step 8: Brazil is staging the classics
 
 Part of the reason is that Brazil now stages the classics too. Since 2010, ⟨13⟩ shows arrived ⟨30⟩ years or more after their premiere. *Kiss Me, Kate* waited ⟨67⟩.
 
 Chart: Same dots. Shows since 2010 that waited 30 years or more are lit. Kiss Me, Kate is labelled.
 
-### Step 8: And new hits still arrive fast
+### Step 7: My first Broadway show
 
-New hits still cross quickly. Since 2010, ⟨9⟩ shows arrived within ⟨3⟩ years. *Elvis: A Musical Revolution* took ⟨1⟩.
+In ⟨2017⟩, *Les Misérables* came back to São Paulo, to the same theatre where it had opened in ⟨2001⟩. I travelled from Rio to São Paulo to watch it. It was the first Broadway show I ever saw.
+
+<!-- Work in progress: a first draft from your notes, to rewrite in your own words. It closes the loop with the opening ("for me, musical theatre, too"). -->
+
+Chart: Every arc faint. Les Misérables' first Brazilian production (2001) is lit, and a second arc lands on its 2017 return, labelled, with its playbill.
+
+
+### Step 9: And new hits still arrive fast
+
+New original productions still cross quickly. Since 2010, ⟨9⟩ shows arrived within ⟨3⟩ years. *Elvis: A Musical Revolution* took ⟨1⟩.
 
 <!-- Check: the README lists Elvis's origin year as not yet confirmed. If it changes, this example may need to go. -->
 
 Chart: Same dots. Shows since 2010 that waited 3 years or less are lit. Elvis is labelled.
 
 
-### Step 9: São Paulo
+### Step 10: Wicked
 
-Clearly the city responsible for most of the revenue and the market around musical theatre in Brazil, most Broadway shows open first in São Paulo: ⟨85⟩ of ⟨121⟩. Rio had ⟨33⟩, half of which later transferred to São Paulo. They're not all, though: Curitiba and Santo André both had premieres of new shows.
+*Wicked* is one of the most influential theatre productions in the country. It opened in São Paulo in ⟨2016⟩, as a replica of the Broadway staging, and came back in ⟨2023⟩ and ⟨2025⟩ in new Brazilian productions, each time in São Paulo. It was joked to be impossible to be staged outside of São Paulo until it finally opened in Rio de Janeiro in ⟨2026⟩.
+
+<!-- Work in progress. Check: who said "impossible to be staged outside of São Paulo"? Cite the source, or soften it. Audiences in the data, if useful: over 340,000 (2016), 156,000 (2023), 500,000 (2025). -->
+
+Chart: Zoomed in on 2001–2026. Wicked's four Brazilian productions are lit, each an arc from Broadway 2003. The first has its playbill; the Rio one is labelled.
+
+### Step 11: Yank
+
+*Wicked* might be a fan-favorite of a comeback story, but for me, the show I *really* wished would make a miraculous comeback was a very small production of the Off-Broadway musical *Yank*, a queer love story set in the midst of WWII. It was the first musical where I felt the urge to come back. To this day I still yearn for it to be staged again.
+
+Chart: Same zoom as Wicked. Yank's single arc, from Off-Broadway 2010 to Rio 2018, is lit and labelled, with its playbill.
+
+### Step 12: São Paulo
+
+Clearly the city responsible for most of the revenue and the market around musical theatre in Brazil, most Broadway shows open first in São Paulo: ⟨87⟩ of ⟨126⟩. They're not all, though: Curitiba and Santo André both had premieres of new shows. Rio de Janeiro had ⟨37⟩, ⟨11⟩ of which later transferred to São Paulo. 
 
 Chart: The dots sort into cities: São Paulo, Rio, other cities, and not recorded.
 
-### Step 10: What comes next
 
-<!-- Some conclusion here. I still don't have it. -->
+### Step 13: What comes next
+
+And the line keeps moving. ⟨18⟩ more musicals have been announced for Brazil and haven't opened yet. *Anything Goes* has waited ⟨92⟩ years since its premiere; *The Devil Wears Prada* was announced this year.
+
+Since *My Fair Lady* in ⟨1962⟩, ⟨126⟩ musicals have made the crossing. For me, it all comes back to one of them, in ⟨2017⟩.
+
+<!-- Work in progress: a first draft of the closing, to rewrite in your own words. The chart moves in three beats as this card scrolls: the shows still waiting, then every crossing at once, then only My Fair Lady and your Les Misérables. -->
+
+Chart: First, the 18 announced shows as dashed arcs that leave their premiere and stop at today, still waiting; Anything Goes and The Devil Wears Prada are labelled. Then every crossing lights up at once. Last, only two stay: My Fair Lady, 1962, and Les Misérables, 2017, each with its playbill.
 
 ---
 
@@ -142,6 +172,7 @@ Chart: The dots sort into cities: São Paulo, Rio, other cities, and not recorde
 - Announced …, never opened. Waiting … years so far
 - Later Brazilian productions
 - Click to pin and open sources
+- Sources
 
 ---
 

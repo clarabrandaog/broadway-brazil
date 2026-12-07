@@ -267,9 +267,9 @@
         "announced_precision": null,
         "opened": "1975",
         "opened_precision": "year",
-        "city": null,
-        "theatre": null,
-        "producer": null,
+        "city": "Rio de Janeiro",
+        "theatre": "Teatro da Praia",
+        "producer": " Guilherme Araújo",
         "translator": "Jorge Mautner, Zé Rodrix, Kao Rossman",
         "notes": null,
         "sources": [
@@ -309,9 +309,9 @@
         "announced_precision": null,
         "opened": "1980",
         "opened_precision": "year",
-        "city": null,
-        "theatre": null,
-        "producer": null,
+        "city": "Rio de Janeiro",
+        "theatre": "Teatro Cândido Mendes",
+        "producer": "Pessoal do Despertar",
         "translator": null,
         "notes": "Musical direction by Tim Rescala",
         "sources": [
@@ -426,8 +426,8 @@
         "announced_precision": null,
         "opened": "1987",
         "opened_precision": "year",
-        "city": null,
-        "theatre": null,
+        "city": "Rio de Janeiro",
+        "theatre": "Teatro dos Quatro",
         "producer": null,
         "translator": null,
         "notes": "All-female cast",
@@ -4506,6 +4506,32 @@
         "producer": "Instituto Artium / Atelier de Cultura",
         "translator": null,
         "notes": "New non-replica revival drawing on the film; 500,000 spectators; Rio from 15 Jul 2026",
+        "sources": [
+            {
+                "label": "A Broadway é Aqui: Novo elenco de “Wicked” no Brasil é anunciado durante a CCXP24",
+                "url": "https://abroadwayeaqui.com.br/elenco-de-wicked-no-brasil-e-anunciado-durante-a-ccxp24/",
+                "date": "2024-12-08"
+            },
+            {
+                "label": "Meio & Mensagem",
+                "url": "https://www.meioemensagem.com.br/marketing/musical-wicked-estreia-no-rio-com-oito-marcas"
+            }
+        ]
+    },
+    {
+        "id": "wicked-4",
+        "show_id": "wicked",
+        "title_pt": "Wicked",
+        "production_number": 4,
+        "announced": "2024-12",
+        "announced_precision": "month",
+        "opened": "2026-07-15",
+        "opened_precision": "day",
+        "city": "Rio de Janeiro",
+        "theatre": "Cidade das Artes",
+        "producer": "Instituto Artium / Atelier de Cultura",
+        "translator": null,
+        "notes": "Finally arrived in Rio de Janeiro after being teased for seven years. Non-replica with original set design loosely referencing the movie.",
         "sources": [
             {
                 "label": "A Broadway é Aqui: Novo elenco de “Wicked” no Brasil é anunciado durante a CCXP24",

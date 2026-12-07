@@ -20,5 +20,6 @@ export const UI = {
     "Announced …, never opened. Waiting … years so far",
     "Later Brazilian productions",
     "Click to pin and open sources",
+    "Sources",
   ],
 };

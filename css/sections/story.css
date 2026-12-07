@@ -22,7 +22,7 @@
 .story-legend { transition: opacity 0.4s; }
 .story-graphic.no-legend .story-legend { opacity: 0; }
 .story-chart { width: 100%; transition: opacity 0.25s; }
-.story-chart svg { max-height: calc(100svh - 80px); width: auto; max-width: 100%; height: auto; margin: 0 auto; }
+.story-chart svg { max-height: calc(100svh - 100px); width: auto; max-width: 100%; height: auto; margin: 0 auto; }
 .story-steps { grid-area: steps; padding: 52vh 0 50vh; }
 .step { min-height: 85vh; display: flex; align-items: center; }
 .step:last-child { min-height: 60vh; }
@@ -56,4 +56,45 @@
     color: var(--ink);
   }
   .story-chart svg { max-height: calc(100svh - 100px); }
+}
+
+/* Colour key, under the chart (sections/story/legend.js): arc, name and this
+   step's count; pointing at a row picks out that venue's shows, a click holds it. */
+.story-legend { justify-content: center; gap: 4px 6px; margin: 10px 0 0; }
+.key-row {
+  display: inline-grid;
+  grid-template-columns: auto auto auto;
+  align-items: center;
+  gap: 0 8px;
+  padding: 4px 10px 4px 6px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: none;
+  font: 13px var(--sans);
+  color: var(--ink);
+  cursor: pointer;
+  transition: opacity 0.2s, border-color 0.2s;
+}
+.key-row:hover, .key-row[aria-pressed="true"] { border-color: var(--ink-2); }
+.key-row.is-dim { opacity: 0.4; }
+.key-row.is-empty .key-count { color: var(--ink-3); }
+.key-arc { fill: none; stroke-width: 2; stroke-linecap: round; }
+.key-row.venue-broadway .key-arc { stroke: var(--broadway); }
+.key-row.venue-off-broadway .key-arc { stroke: var(--off-broadway); }
+.key-row.venue-west .key-arc { stroke: var(--west); }
+.key-count { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink-2); min-width: 2ch; text-align: right; }
+
+/* The chart while a key row is pointed at: other venues' shows fade back. */
+.story-chart .g-dot > rect,
+.story-chart :is(.g-show-arc, .g-thumb) > * { transition: opacity 0.2s; }
+.story-chart svg[data-venue-focus="broadway"] :is(.g-dot, .g-show-arc, .g-thumb):not(.venue-broadway) > *,
+.story-chart svg[data-venue-focus="off-broadway"] :is(.g-dot, .g-show-arc, .g-thumb):not(.venue-off-broadway) > *,
+.story-chart svg[data-venue-focus="west"] :is(.g-dot, .g-show-arc, .g-thumb):not(.venue-west) > * { opacity: 0.12; }
+
+/* Phones: the text cards rest over the bottom of the chart, so the key sits
+   at the very bottom of the screen, below them, in smaller rows. */
+@media (max-width: 599px) {
+  .story-legend { position: absolute; left: 0; right: 0; bottom: 6px; margin: 0; gap: 4px; }
+  .key-row { padding: 2px 8px 2px 5px; gap: 0 6px; font-size: 12px; }
+  .key-row svg { width: 20px; height: 11px; }
 }

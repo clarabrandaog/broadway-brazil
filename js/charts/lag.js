@@ -93,7 +93,7 @@ export function renderLag(container, crossings, { basis = "origin" } = {}) {
     box: { x: 0, y: m.top - 10, width, height: height - m.top - m.bottom + 20 },
     find: finder.find,
     highlight: focusHighlighter(marks, g),
-    html: (d) => crossingCard(d.c, basis),
+    html: (d, full) => crossingCard(d.c, basis, { full }),
   });
 
   const api = {
