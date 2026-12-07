@@ -137,7 +137,7 @@ And the line keeps moving. From ⟨3⟩ years in the early decades to ⟨16⟩ i
 
 Since *My Fair Lady* in ⟨1962⟩, ⟨126⟩ musicals have made their way to Brazil. And the trend doesn't seem to be stopping any time soon.
 
-Chart: First, the 12 announced shows as dashed arcs that leave their premiere and stop at today, still waiting, beside My Fair Lady's arc; My Fair Lady and The Devil Wears Prada are labelled. Then every crossing lights up at once. Last, only two stay: My Fair Lady, 1962, and Les Misérables, 2017, each with its playbill.
+Chart: First, the 12 announced shows as dashed arcs that leave their premiere and stop at today, still waiting, beside My Fair Lady's arc; My Fair Lady and The Devil Wears Prada are labelled. Then every crossing lights up at once. Last, only two stay: My Fair Lady, the first, and The Devil Wears Prada, still waiting, each with its playbill.
 
 ---
 

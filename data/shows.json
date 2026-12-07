@@ -8,7 +8,7 @@
         "first_staged_year": 1956,
         "broadway_year": 1956,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/248885af25cdb96edac1c5d15cc5394b-my-fair-lady-playbill-1956-06-web.jpg"
     },
     {
         "id": "hello-dolly",
@@ -19,7 +19,7 @@
         "first_staged_year": 1964,
         "broadway_year": 1964,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/527d435c749d1fa391da7903e5943418-hello-dolly-playbill-1965-03-web.jpg"
     },
     {
         "id": "hair",
@@ -30,7 +30,7 @@
         "first_staged_year": 1967,
         "broadway_year": 1968,
         "notes": "Opened at the Public Theater, moved to Broadway in 1968",
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/40424c4ca1cc2ee7dcf07a8a9dbc11ad-hair-playbill-1968-05-web.jpg"
     },
     {
         "id": "man-of-la-mancha",
@@ -41,7 +41,7 @@
         "first_staged_year": 1965,
         "broadway_year": 1965,
         "notes": "Opened at the ANTA Washington Square Theatre",
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/896c38fd6963c2c2d5cc84351c6e04f5-man-of-la-mancha-playbill-1966-11-web.jpg"
     },
     {
         "id": "jesus-christ-superstar",
@@ -52,7 +52,7 @@
         "first_staged_year": 1971,
         "broadway_year": 1971,
         "notes": "Concept album released 1970",
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/fa60ba257ca885cacba14c217fed947b-jesus-christ-superstar-playbill-1971-10-web.jpg"
     },
     {
         "id": "godspell",
@@ -63,7 +63,7 @@
         "first_staged_year": 1971,
         "broadway_year": 1976,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/a942da08997e1fdc2e00f049e233842c-godspell-playbill-1976-07-web.jpg"
     },
     {
         "id": "rocky-horror-show",
@@ -74,7 +74,7 @@
         "first_staged_year": 1973,
         "broadway_year": 1975,
         "notes": "Opened at the Royal Court Theatre Upstairs",
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/55bbe43dbb4ce93d955fd8c136fba25b-The-Rocky-Horror-Show-Playbill-03-75-ns.jpg"
     },
     {
         "id": "happy-end",
@@ -85,7 +85,7 @@
         "first_staged_year": 1929,
         "broadway_year": 1977,
         "notes": "German original premiered in Berlin in 1929; first English-language production in New York, 1977",
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/f5524f76b88e316268cb2ae12b387de2-happy-end-playbill-1977-05-web.jpg"
     },
     {
         "id": "aggiungi-un-posto",
@@ -107,7 +107,7 @@
         "first_staged_year": 1978,
         "broadway_year": 1979,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/d2744eeedd8297b3f138af45eb5b6529-evita-playbill-1979-09-web.jpg"
     },
     {
         "id": "a-chorus-line",
@@ -118,7 +118,7 @@
         "first_staged_year": 1975,
         "broadway_year": 1975,
         "notes": "Opened at the Public Theater, moved to Broadway the same year",
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/7dc4a71734a019d8b556f16f07caae17-a-chorus-line-playbill-1975-07-web.jpg"
     },
     {
         "id": "nunsense",
@@ -140,7 +140,7 @@
         "first_staged_year": 1982,
         "broadway_year": 2003,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/a9fa0ff8ef2d18c0c4510b43c2263293-proxy.jpg"
     },
     {
         "id": "cabaret",
@@ -151,7 +151,7 @@
         "first_staged_year": 1966,
         "broadway_year": 1966,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/fc23624cb86abdb2f7e6b438941dd27f-cabaret-playbill-1967-01-web.jpg"
     },
     {
         "id": "fiddler-on-the-roof",
@@ -162,7 +162,7 @@
         "first_staged_year": 1964,
         "broadway_year": 1964,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/1088f8558337743ed4e668213cc9d1d0-fiddler-on-the-roof-playbill-1964-09-web.jpg"
     },
     {
         "id": "sweet-charity",
@@ -173,7 +173,7 @@
         "first_staged_year": 1966,
         "broadway_year": 1966,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/376fc2b9d160a2295062fe3d2446dedb-sweet-charity-playbill-1967-05-web.jpg"
     },
     {
         "id": "rent",
@@ -184,7 +184,7 @@
         "first_staged_year": 1996,
         "broadway_year": 1996,
         "notes": "Opened at New York Theatre Workshop, moved to Broadway the same year",
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/5938cee687f90cf81d2b090f907e1187-rent-playbill-1996-04-16-web.jpg"
     },
     {
         "id": "victor-victoria",
@@ -195,7 +195,7 @@
         "first_staged_year": 1995,
         "broadway_year": 1995,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/95a6b1b40747d1496a6862ac72f80047-victor-victoria-playbill-1995-10-web.jpg"
     },
     {
         "id": "company",
@@ -206,7 +206,7 @@
         "first_staged_year": 1970,
         "broadway_year": 1970,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/6dc35e79ee107bfc8c16a7b373edc120-company-playbill-1970-12-web.jpg"
     },
     {
         "id": "les-miserables",
@@ -217,7 +217,7 @@
         "first_staged_year": 1980,
         "broadway_year": 1987,
         "notes": "French original premiered in Paris in 1980",
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/27f4f35e2cdf50e8d4c7d9cb1943b40d-les-miserables-playbill-1987-03-web.jpg"
     },
     {
         "id": "beauty-and-the-beast",
@@ -228,7 +228,7 @@
         "first_staged_year": 1994,
         "broadway_year": 1994,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/5cbb88a5d5c726211862714751f5f021-beauty-and-the-beast-playbill-1994-03-09-web.jpg"
     },
     {
         "id": "grease",
@@ -239,7 +239,7 @@
         "first_staged_year": 1971,
         "broadway_year": 1972,
         "notes": "Opened at the Eden Theatre, moved to Broadway the same year",
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/d7d860e5d48c4931c1e3d9539848fc0a-grease-playbill-1972-05-web.jpg"
     },
     {
         "id": "chicago",
@@ -250,7 +250,7 @@
         "first_staged_year": 1975,
         "broadway_year": 1975,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/714f964ee2e0ab782ba6447d94824018-chicago-playbill-1975-06-web.jpg"
     },
     {
         "id": "and-the-world-goes-round",
@@ -272,7 +272,7 @@
         "first_staged_year": 1986,
         "broadway_year": 1988,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/3ac8f71185355a93c3bd0936694da494-the-phantom-of-the-opera-playbill-1988-01-09-web.jpg"
     },
     {
         "id": "miss-saigon",
@@ -283,7 +283,7 @@
         "first_staged_year": 1989,
         "broadway_year": 1991,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/dd4f536b158df3ebd0c3f3c7348fd27b-miss-saigon-playbill-1991-04-web.jpg"
     },
     {
         "id": "the-producers",
@@ -294,7 +294,7 @@
         "first_staged_year": 2001,
         "broadway_year": 2001,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/470348dfe000cbbd5e5204452c5ed6bc-the-producers-playbill-2001-03-21-web.jpg"
     },
     {
         "id": "west-side-story",
@@ -305,7 +305,7 @@
         "first_staged_year": 1957,
         "broadway_year": 1957,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/b1fbca48159d62a39f5ed5f445f52df6-west-side-story-playbill-1958-09-web.jpg"
     },
     {
         "id": "sound-of-music",
@@ -316,7 +316,7 @@
         "first_staged_year": 1959,
         "broadway_year": 1959,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/93490eb13dad3a75e0707f957891ccfd-the-sound-of-music-playbill-1959-12-web.jpg"
     },
     {
         "id": "spring-awakening",
@@ -327,7 +327,7 @@
         "first_staged_year": 2006,
         "broadway_year": 2006,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/3ab5a96d8ccbfd947784369f3f20321b-spring-awakening-playbill-2006-11-16-web.jpg"
     },
     {
         "id": "theyre-playing-our-song",
@@ -338,7 +338,7 @@
         "first_staged_year": 1979,
         "broadway_year": 1979,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/e9958035e9dc85fced86e9b54714b85f-theyre-playing-our-song-playbill-1979-12-web.jpg"
     },
     {
         "id": "avenue-q",
@@ -349,7 +349,7 @@
         "first_staged_year": 2003,
         "broadway_year": 2003,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/6055a62ea8c5207e06caa724c7e36f3e-avenue-q-playbill-2003-07-11-web.jpg"
     },
     {
         "id": "hairspray",
@@ -360,7 +360,7 @@
         "first_staged_year": 2002,
         "broadway_year": 2002,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/2848b6761a2a70c043b0d6de13083e9a-hairspray-playbill-2002-07-18-web.jpg"
     },
     {
         "id": "mamma-mia",
@@ -371,7 +371,7 @@
         "first_staged_year": 1999,
         "broadway_year": 2001,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/eb6c6f45fdadde680a5e9c86af62a553-mamma-mia-playbill-2001-10-05-web.jpg"
     },
     {
         "id": "gypsy",
@@ -382,7 +382,7 @@
         "first_staged_year": 1959,
         "broadway_year": 1959,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/0a90eed05049c92545f3096a73ee307d-gypsy-playbill-1959-05-21-web.jpg"
     },
     {
         "id": "la-cage-aux-folles",
@@ -393,7 +393,7 @@
         "first_staged_year": 1983,
         "broadway_year": 1983,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/63e9d9be8c0f2531ddc527d603b47cf2-la-cage-aux-folles-playbill-1983-08-web.jpg"
     },
     {
         "id": "jekyll-and-hyde",
@@ -404,7 +404,7 @@
         "first_staged_year": 1990,
         "broadway_year": 1997,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/3bc41a6fc5137f34379383d6be0044ff-jekyll-and-hyde-playbill-1997-04-web.jpg"
     },
     {
         "id": "youre-a-good-man-charlie-brown",
@@ -415,7 +415,7 @@
         "first_staged_year": 1967,
         "broadway_year": 1971,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/6f42c599dce84bddbffdafb572b90c4b-youre-a-good-man-charlie-brown-playbill-1971-06-web.jpg"
     },
     {
         "id": "into-the-woods",
@@ -426,7 +426,7 @@
         "first_staged_year": 1986,
         "broadway_year": 1987,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/c5ebaf5692173dbdc956fa577fd55478-into-the-woods-playbill-1987-11-web.jpg"
     },
     {
         "id": "cats",
@@ -437,7 +437,7 @@
         "first_staged_year": 1981,
         "broadway_year": 1982,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/9c464f81da8c54f9889af06a760bb789-cats-playbill-1982-09-23-web.jpg"
     },
     {
         "id": "zorro",
@@ -459,7 +459,7 @@
         "first_staged_year": 1998,
         "broadway_year": 2014,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/df737b127cf51baa67a2c08ea110d042-hedwig-and-the-angry-inch-playbill-2014-03-29-web.jpg"
     },
     {
         "id": "witches-of-eastwick",
@@ -481,7 +481,7 @@
         "first_staged_year": 2010,
         "broadway_year": 2010,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/6b061dcb82e28fd411fb407b74294bef-the-addams-family-playbill-2010-03-08-web.jpg"
     },
     {
         "id": "priscilla",
@@ -492,7 +492,7 @@
         "first_staged_year": 2006,
         "broadway_year": 2011,
         "notes": "West End 2009",
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/3f10397e0cb1b69a59bd2ccc9ddf1079-priscilla-queen-of-the-desert-playbill-2011-02-28-web.jpg"
     },
     {
         "id": "xanadu",
@@ -503,7 +503,7 @@
         "first_staged_year": 2007,
         "broadway_year": 2007,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/63a380fed594827b6b23a44842c4137b-xanadu-playbill-2007-05-23-web.jpg"
     },
     {
         "id": "fame",
@@ -525,7 +525,7 @@
         "first_staged_year": 1997,
         "broadway_year": 1997,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/e79ea5f32ec1b11ec74f7715285742c0-the-lion-king-playbill-2006-09-web.jpg"
     },
     {
         "id": "next-to-normal",
@@ -536,7 +536,7 @@
         "first_staged_year": 2008,
         "broadway_year": 2009,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/58e687ec7c1f04a70a9796c491760947-next-to-normal-playbill-2009-03-27-web.jpg"
     },
     {
         "id": "shrek",
@@ -547,7 +547,7 @@
         "first_staged_year": 2008,
         "broadway_year": 2008,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/c3b75032577aa05efb6d41f8b90bc7a7-shrek-the-musical-playbill-2008-11-08-web.jpg"
     },
     {
         "id": "crazy-for-you",
@@ -558,7 +558,7 @@
         "first_staged_year": 1992,
         "broadway_year": 1992,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/fe6d51ea8be6a17fc1380b14ae7e2aca-crazy-for-you-playbill-1992-02-web.jpg"
     },
     {
         "id": "drowsy-chaperone",
@@ -569,7 +569,7 @@
         "first_staged_year": 1998,
         "broadway_year": 2006,
         "notes": "Earlier versions in Toronto from 1998",
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/82ba7555d406fad1ef505a827cb08c74-the-drowsy-chaperone-playbill-2006-04-03-web.jpg"
     },
     {
         "id": "grey-gardens",
@@ -580,7 +580,7 @@
         "first_staged_year": 2006,
         "broadway_year": 2006,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/5ff788a7b29e0cf7d36cba294530d769-grey-gardens-playbill-2006-10-03-web.jpg"
     },
     {
         "id": "in-the-heights",
@@ -591,7 +591,7 @@
         "first_staged_year": 2005,
         "broadway_year": 2008,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/7e1232ab6830bd766a5e228c844a6c33-in-the-heights-playbill-2008-02-14-web.jpg"
     },
     {
         "id": "sister-act",
@@ -602,7 +602,7 @@
         "first_staged_year": 2006,
         "broadway_year": 2011,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/a5ca34c1150f7242392865298699d658-sister-act-playbill-2011-03-24-web.jpg"
     },
     {
         "id": "chaplin",
@@ -613,7 +613,7 @@
         "first_staged_year": 2010,
         "broadway_year": 2012,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/6f3e2475d6e5e60303e8a6ee7d46c3a5-chaplin-playbill-2012-08-21-web.jpg"
     },
     {
         "id": "urinetown",
@@ -624,7 +624,7 @@
         "first_staged_year": 2001,
         "broadway_year": 2001,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/b2e49bb5318ad5489deb8847e0aeaf05-urinetown-playbill-2001-08-27-web.jpg"
     },
     {
         "id": "i-do-i-do",
@@ -635,7 +635,7 @@
         "first_staged_year": 1966,
         "broadway_year": 1966,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/50d21669a874445ce45e1643bbd72c21-i-do-i-do-playbill-1966-12-web.jpg"
     },
     {
         "id": "women-on-the-verge",
@@ -646,7 +646,7 @@
         "first_staged_year": 2010,
         "broadway_year": 2010,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/f835714a1213c48d0ce2c489ac5becdc-women-on-the-verge-of-a-nervous-breakdown-playbill-2010-10-02-web.jpg"
     },
     {
         "id": "kiss-me-kate",
@@ -657,7 +657,7 @@
         "first_staged_year": 1948,
         "broadway_year": 1948,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/45aebe635f39fe46f86b6f4f3826542c-kiss-me-kate-playbill-1949-01-web.jpg"
     },
     {
         "id": "the-full-monty",
@@ -668,7 +668,7 @@
         "first_staged_year": 2000,
         "broadway_year": 2000,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/THE.FULL.MONTY.2001.Rebuild.HR.649.1024.jpg"
     },
     {
         "id": "wicked",
@@ -679,7 +679,7 @@
         "first_staged_year": 2003,
         "broadway_year": 2003,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/52440c9daaf41766372af7a19da42fcf-wicked-playbill-2003-10-web.jpg"
     },
     {
         "id": "we-will-rock-you",
@@ -701,7 +701,7 @@
         "first_staged_year": 2013,
         "broadway_year": 2013,
         "notes": "Written for television in 1957",
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/41d6c0bf92f6c61270a183e048633150-cinderella-playbill-2013-02-04-web.jpg"
     },
     {
         "id": "ghost",
@@ -712,7 +712,7 @@
         "first_staged_year": 2011,
         "broadway_year": 2012,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/440950d3f0879cacf8b1507cf6274ad1-ghost-the-musical-playbill-2012-03-15-web.jpg"
     },
     {
         "id": "how-to-succeed",
@@ -723,7 +723,7 @@
         "first_staged_year": 1961,
         "broadway_year": 1961,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/51519da38949008667b0f0607d67ae04-how-to-succeed-in-business-without-really-trying-playbill-1962-04-web.jpg"
     },
     {
         "id": "nice-work",
@@ -734,7 +734,7 @@
         "first_staged_year": 2012,
         "broadway_year": 2012,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/ab3ef223c358d29c9667130a9763dce1-nice-work-if-you-can-get-it-playbill-2012-03-29-web.jpg"
     },
     {
         "id": "american-idiot",
@@ -745,7 +745,7 @@
         "first_staged_year": 2009,
         "broadway_year": 2010,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/be43e106f4ee3158f26bd70a7bfa158c-american-idiot-playbill-2010-03-24-web.jpg"
     },
     {
         "id": "ordinary-days",
@@ -778,7 +778,7 @@
         "first_staged_year": 1960,
         "broadway_year": 2026,
         "notes": "Off-Broadway revival 2006; Broadway premiere Nov 2026 (Hayes Theater)",
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/The-Fantasticks-Playbill-2026-10-22_Web.jpg"
     },
     {
         "id": "rock-of-ages",
@@ -789,7 +789,7 @@
         "first_staged_year": 2005,
         "broadway_year": 2009,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/79e7612018f8a10f0f5bf5eeb57d60df-rock-of-ages-playbill-2009-03-17-web.jpg"
     },
     {
         "id": "singin-in-the-rain",
@@ -800,7 +800,7 @@
         "first_staged_year": 1983,
         "broadway_year": 1985,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/19970f5f1e78d1432d774a5e2da7c973-singin-in-the-rain-playbill-1986-03-web.jpg"
     },
     {
         "id": "mystery-of-edwin-drood",
@@ -811,7 +811,7 @@
         "first_staged_year": 1985,
         "broadway_year": 1985,
         "notes": "Began at the Public Theater's Delacorte Theater, summer 1985",
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/e291a0884658d796ea15b27c329ec963-the-mystery-of-edwin-drood-playbill-1985-12-web.jpg"
     },
     {
         "id": "title-of-show",
@@ -822,7 +822,7 @@
         "first_staged_year": 2006,
         "broadway_year": 2008,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/c6c1ac1dca3b487d474626032fb2b39e-title-of-show-playbill-2008-07-05-web.jpg"
     },
     {
         "id": "promises-promises",
@@ -833,7 +833,7 @@
         "first_staged_year": 1968,
         "broadway_year": 1968,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/be10fd4515f90d5723e61ad7f6f01f04-promises-promises-playbill-1969-03-web.jpg"
     },
     {
         "id": "menopause-the-musical",
@@ -855,7 +855,7 @@
         "first_staged_year": 1954,
         "broadway_year": 1954,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/4298dcddaf5d4fd9a6c0bc6df2ec9d02-peter-pan-playbill-1954-10-web.jpg"
     },
     {
         "id": "little-mermaid",
@@ -866,7 +866,7 @@
         "first_staged_year": 2008,
         "broadway_year": 2008,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/93480d24206a2e91a599a5007a62e4d4-the-little-mermaid-playbill-2007-11-03-web.jpg"
     },
     {
         "id": "thrill-me",
@@ -888,7 +888,7 @@
         "first_staged_year": 1972,
         "broadway_year": 1972,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/2a3525a89355815f110b704afc849663-pippin-playbill-1972-11-web.jpg"
     },
     {
         "id": "annie",
@@ -899,7 +899,7 @@
         "first_staged_year": 1976,
         "broadway_year": 1977,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/624a848028638228b33ea9afbac236fc-annie-playbill-1980-02-web.jpg"
     },
     {
         "id": "natasha-pierre",
@@ -910,7 +910,7 @@
         "first_staged_year": 2012,
         "broadway_year": 2016,
         "notes": "Premiered at Ars Nova, Oct 2012; Kazino tent run 2013",
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/ba7d24678c35ff8a3ef7e2606a73fed7-natasha-pierre-and-the-great-comet-of-1812-playbill-2016-10-18-web.jpg"
     },
     {
         "id": "last-five-years",
@@ -921,7 +921,7 @@
         "first_staged_year": 2001,
         "broadway_year": 2025,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/The-Last-Five-Years-Playbill-2025-03-18_Web.jpg"
     },
     {
         "id": "bare",
@@ -954,7 +954,7 @@
         "first_staged_year": 1993,
         "broadway_year": 1994,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/268f83515737ef496266453b6182ff47-sunset-boulevard-playbill-1994-11-web.jpg"
     },
     {
         "id": "billy-elliot",
@@ -965,7 +965,7 @@
         "first_staged_year": 2005,
         "broadway_year": 2008,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/103c54a255949499b841e452d0dfd496-billy-elliot-the-musical-playbill-2008-10-01-web.jpg"
     },
     {
         "id": "school-of-rock",
@@ -976,7 +976,7 @@
         "first_staged_year": 2015,
         "broadway_year": 2015,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/2e36dd6e002bbaf77f577fc2dc14651c-school-of-rock-playbill-2015-11-15-web.jpg"
     },
     {
         "id": "lazarus",
@@ -998,7 +998,7 @@
         "first_staged_year": 2005,
         "broadway_year": 2005,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/7997944b41e0d099d48e69064997e559-the-color-purple-playbill-2005-11-01-web.jpg"
     },
     {
         "id": "heathers",
@@ -1020,7 +1020,7 @@
         "first_staged_year": 2017,
         "broadway_year": 2018,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/9517092afdf3e31b1aac59d33e46097c-summer-the-donna-summer-musical-playbill-2018-03-28-web.jpg"
     },
     {
         "id": "charlie-chocolate",
@@ -1031,7 +1031,7 @@
         "first_staged_year": 2013,
         "broadway_year": 2017,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/b863047d88429d656161d11915bed717-charlie-and-the-chocolate-factory-playbill-2017-03-28-web.jpg"
     },
     {
         "id": "barnum",
@@ -1042,7 +1042,7 @@
         "first_staged_year": 1980,
         "broadway_year": 1980,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/8172ac6bdda32b7f3b636b8fa0b9f872-barnum-playbill-1980-04-web.jpg"
     },
     {
         "id": "murder-for-two",
@@ -1075,7 +1075,7 @@
         "first_staged_year": 2007,
         "broadway_year": 2008,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/69863065b25985dbef9b17b6a754124f-13-playbill-2008-09-16-web.jpg"
     },
     {
         "id": "sweeney-todd",
@@ -1086,7 +1086,7 @@
         "first_staged_year": 1979,
         "broadway_year": 1979,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/6c0dc92e6a15ae1c72c0a6d36264a3d9-sweeney-todd-the-demon-barber-of-fleet-street-playbill-1979-02-web.jpg"
     },
     {
         "id": "bring-it-on",
@@ -1097,7 +1097,7 @@
         "first_staged_year": 2011,
         "broadway_year": 2012,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/cb9a518754fef15a41b50937a1f7c2d4-bring-it-on-the-musical-playbill-2012-07-12-web.jpg"
     },
     {
         "id": "the-bodyguard",
@@ -1119,7 +1119,7 @@
         "first_staged_year": 2009,
         "broadway_year": 2011,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/7a957849b1930cfa322ab52886ccdeec-bonnie-and-clyde-playbill-2011-11-04-web.jpg"
     },
     {
         "id": "once",
@@ -1130,7 +1130,7 @@
         "first_staged_year": 2011,
         "broadway_year": 2012,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/60535ce9d541e327672e338679314ffe-once-playbill-2012-02-28-web.jpg"
     },
     {
         "id": "something-rotten",
@@ -1141,7 +1141,7 @@
         "first_staged_year": 2015,
         "broadway_year": 2015,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/634b2cd8feb9765b503503cc8621bac3-something-rotten-playbill-2015-03-23-web.jpg"
     },
     {
         "id": "spongebob",
@@ -1152,7 +1152,7 @@
         "first_staged_year": 2016,
         "broadway_year": 2017,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/84da54a66892d358c4eee93b559910a6-spongebob-squarepants-playbill-2017-11-06-web.jpg"
     },
     {
         "id": "pretty-woman",
@@ -1163,7 +1163,7 @@
         "first_staged_year": 2018,
         "broadway_year": 2018,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/e8e36c7e762381d7740db4ab7aea967c-pretty-woman-the-musical-playbill-2018-07-20-web.jpg"
     },
     {
         "id": "funny-girl",
@@ -1174,7 +1174,7 @@
         "first_staged_year": 1964,
         "broadway_year": 1964,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/e9a3593d90b29a7bd5e811f303dc5be7-funny-girl-playbill-1964-05-web.jpg"
     },
     {
         "id": "matilda",
@@ -1185,7 +1185,7 @@
         "first_staged_year": 2010,
         "broadway_year": 2013,
         "notes": "First staged by the RSC in Stratford-upon-Avon, 2010",
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/154045169c8fde5a30470ee3f4a34794-matilda-playbill-2013-03-04-web.jpg"
     },
     {
         "id": "young-frankenstein",
@@ -1196,7 +1196,7 @@
         "first_staged_year": 2007,
         "broadway_year": 2007,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/6328eab4a422e96822e3623cb84fa34a-young-frankenstein-playbill-2007-10-11-web.jpg"
     },
     {
         "id": "beetlejuice",
@@ -1207,7 +1207,7 @@
         "first_staged_year": 2018,
         "broadway_year": 2019,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/15119da406a7abeec5a41166bc348b05-beetlejuice-playbill-2019-03-28-web.jpg"
     },
     {
         "id": "dear-evan-hansen",
@@ -1218,7 +1218,7 @@
         "first_staged_year": 2015,
         "broadway_year": 2016,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/9b5ea2585a35c842682119bcbfc7b039-dear-evan-hansen-playbill-2016-11-14-web.jpg"
     },
     {
         "id": "legally-blonde",
@@ -1229,7 +1229,7 @@
         "first_staged_year": 2007,
         "broadway_year": 2007,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/db7d45e4dae5187b762c1c1e1c213669-legally-blonde-playbill-2007-04-03-web.jpg"
     },
     {
         "id": "elvis-musical-revolution",
@@ -1251,7 +1251,7 @@
         "first_staged_year": 2019,
         "broadway_year": 2021,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/02093ca64519bcaabdf0dfc79eee3d91-mrs-doubtfire-playbill-2021-10-21-web.jpg"
     },
     {
         "id": "rocky",
@@ -1262,7 +1262,7 @@
         "first_staged_year": 2012,
         "broadway_year": 2014,
         "notes": "German-language original premiered in Hamburg in 2012",
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/54b5621c536e8b242adce27ffdacf637-rocky-playbill-2014-02-13-web.jpg"
     },
     {
         "id": "mean-girls",
@@ -1273,7 +1273,7 @@
         "first_staged_year": 2017,
         "broadway_year": 2018,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/063e8353c12389511feb1077a06983b9-mean-girls-playbill-2018-03-12-web.jpg"
     },
     {
         "id": "forum",
@@ -1284,7 +1284,7 @@
         "first_staged_year": 1962,
         "broadway_year": 1962,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/42d0545c31743285fb3cee180d32aed3-a-funny-thing-happened-on-the-way-to-the-forum-playbill-1962-07-web.jpg"
     },
     {
         "id": "alice-by-heart",
@@ -1306,7 +1306,7 @@
         "first_staged_year": 2004,
         "broadway_year": 2005,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/5e1d9a3e918e4df2b59959f130db5457-jersey-boys-playbill-2005-10-17-web.jpg"
     },
     {
         "id": "dreamgirls",
@@ -1317,7 +1317,7 @@
         "first_staged_year": 1981,
         "broadway_year": 1981,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/fa5c778a7583f80d8bc3092ddf0b69d8-dreamgirls-playbill-1983-09-web.jpg"
     },
     {
         "id": "titanique",
@@ -1328,7 +1328,7 @@
         "first_staged_year": 2022,
         "broadway_year": 2026,
         "notes": "Broadway Apr 2026 (St. James Theatre)",
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/Titanique-Playbill-2026-03-26_Web.jpg"
     },
     {
         "id": "tina",
@@ -1339,7 +1339,7 @@
         "first_staged_year": 2018,
         "broadway_year": 2019,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/54da86dc359363da17af89b14bcfb565-tina-the-tina-turner-musical-playbill-2019-10-12-web.jpg"
     },
     {
         "id": "flashdance",
@@ -1361,7 +1361,7 @@
         "first_staged_year": 2019,
         "broadway_year": 2021,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/7fff234529540e6b10b33dd58c308ed5-diana-playbill-2021-11-2-web.jpg"
     },
     {
         "id": "come-from-away",
@@ -1372,7 +1372,7 @@
         "first_staged_year": 2015,
         "broadway_year": 2017,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/7762d9842f0afcdd3dac3b504ab02120-come-from-away-playbill-2017-02-18-web.jpg"
     },
     {
         "id": "percy-jackson",
@@ -1383,7 +1383,7 @@
         "first_staged_year": 2014,
         "broadway_year": 2019,
         "notes": "A one-hour TheatreworksUSA version ran Off-Broadway in 2014; the full-length version opened in 2017",
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/The-Lightning-Thief-Playbill-2019-10-01_Web.jpg"
     },
     {
         "id": "on-your-feet",
@@ -1394,7 +1394,7 @@
         "first_staged_year": 2015,
         "broadway_year": 2015,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/5aa9ec6b79849ece292c71de38ec633c-on-your-feet-playbill-2015-10-05-web.jpg"
     },
     {
         "id": "hadestown",
@@ -1405,7 +1405,7 @@
         "first_staged_year": 2016,
         "broadway_year": 2019,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/9a5cf615256070018166bb2d759d78a0-hadestown-playbill-2019-03-22-web.jpg"
     },
     {
         "id": "kinky-boots",
@@ -1416,7 +1416,7 @@
         "first_staged_year": 2012,
         "broadway_year": 2013,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/4f97dd3cfa1006f829677f6f239389e9-kinky-boots-playbill-2013-03-03-web.jpg"
     },
     {
         "id": "the-cher-show",
@@ -1427,7 +1427,7 @@
         "first_staged_year": 2018,
         "broadway_year": 2018,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/91b25e6002104883b454bf98dc4579f7-the-cher-show-playbill-2018-11-01-web.jpg"
     },
     {
         "id": "guys-and-dolls",
@@ -1438,7 +1438,7 @@
         "first_staged_year": 1950,
         "broadway_year": 1950,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/12ebf4dfa8a5ff77639aa26818dbdd56-guys-and-dolls-playbill-1950-11-24-web.jpg"
     },
     {
         "id": "once-on-this-island",
@@ -1449,7 +1449,7 @@
         "first_staged_year": 1990,
         "broadway_year": 1990,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/2b9a88fa301885628bd6781ebce5809f-once-on-this-island-playbill-1990-10-web.jpg"
     },
     {
         "id": "memphis",
@@ -1460,7 +1460,7 @@
         "first_staged_year": 2002,
         "broadway_year": 2009,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/33b0ed4649dfe1cc5caea291aa5f7aae-memphis-playbill-2009-09-23-web.jpg"
     },
     {
         "id": "amelie",
@@ -1471,7 +1471,7 @@
         "first_staged_year": 2015,
         "broadway_year": 2017,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/e356adb3f7562973df9fb7da8bced048-amelie-playbill-2017-03-09-web.jpg"
     },
     {
         "id": "dogfight",
@@ -1493,7 +1493,7 @@
         "first_staged_year": 2013,
         "broadway_year": 2014,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/90a699a25273445eee69ff0355bebf7b-if-then-playbill-2014-03-05-web.jpg"
     },
     {
         "id": "the-wiz",
@@ -1504,7 +1504,7 @@
         "first_staged_year": 1975,
         "broadway_year": 1975,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/30f12e28e1f9759f553764984042cc80-the-wiz-playbill-1974-12-web.jpg"
     },
     {
         "id": "anything-goes",
@@ -1515,7 +1515,7 @@
         "first_staged_year": 1934,
         "broadway_year": 1934,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/a85e75cfe6504482f3f2f86fa903ce62-anything-goes-playbill-1935-07-web.jpg"
     },
     {
         "id": "devil-wears-prada",
@@ -1537,7 +1537,7 @@
         "first_staged_year": 1996,
         "broadway_year": 1996,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/cb93cd38aa8b723a973dbbe0231791ee-big-playbill-1996-06-web.jpg"
     },
     {
         "id": "anastasia",
@@ -1548,7 +1548,7 @@
         "first_staged_year": 2016,
         "broadway_year": 2017,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/10ead9fe269f11df03a0165047fa0f4e-anastasia-playbill-2017-03-23-web.jpg"
     },
     {
         "id": "big-fish",
@@ -1559,7 +1559,7 @@
         "first_staged_year": 2013,
         "broadway_year": 2013,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/72d607daec7b71a7afcb362f567892e9-big-fish-playbill-2013-09-05-web.jpg"
     },
     {
         "id": "some-like-it-hot",
@@ -1570,7 +1570,7 @@
         "first_staged_year": 1972,
         "broadway_year": 1972,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/e5993a3e5eae04f20e27b9997cff4391-sugar-playbill-1972-04-web.jpg"
     },
     {
         "id": "carousel",
@@ -1581,7 +1581,7 @@
         "first_staged_year": 1945,
         "broadway_year": 1945,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/d485a52ecd12a9662986e8bfca8d3115-carousel-playbill-1946-11-web.jpg"
     },
     {
         "id": "king-kong",
@@ -1592,7 +1592,7 @@
         "first_staged_year": 2013,
         "broadway_year": 2018,
         "notes": null,
-        "playbill": null
+        "playbill": "https://assets.playbill.com/playbill-covers/e10adc81f3e068553110ccd5e7cbb3bf-king-kong-playbill-2018-10-05-web.jpg"
     },
     {
         "id": "i-love-you-because",

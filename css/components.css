@@ -199,6 +199,9 @@ td:last-child, th:last-child { text-align: right; font-variant-numeric: tabular-
 }
 .tooltip.is-pinned { pointer-events: auto; }
 .tooltip p { margin: 0; }
+/* A dot's playbill beside its titles (components/crossing-card.js). */
+.tt-head { display: grid; grid-template-columns: 64px 1fr; gap: 12px; align-items: start; }
+.tt-playbill { width: 64px; height: 96px; object-fit: cover; border-radius: 3px; border: 1px solid var(--rule); background: var(--surface-2); }
 .tt-close {
   display: none;
   position: absolute; top: 4px; right: 4px;

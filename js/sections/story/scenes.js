@@ -59,7 +59,7 @@ export const SCENES = {
   // The close, in three beats as the card scrolls: the shows announced and
   // still waiting (`waiting`: dashed arcs up to today) beside the first
   // crossing, every crossing at once, then only the first crossing and the
-  // author's first show.
+  // show the next one is waiting for, The Devil Wears Prada.
   13: { layout: "arcs", show: opened,
         phases: [
           { at: 0, lit: is("my-fair-lady"), waiting: true,
@@ -68,10 +68,10 @@ export const SCENES = {
               { id: "waiting:devil-wears-prada", text: "The Devil Wears Prada", dx: 4, dy: -8, anchor: "end", playbill: false },
             ] },
           { at: 0.35 },
-          { at: 0.65, lit: is("my-fair-lady"), productions: ["les-miserables-2"],
+          { at: 0.65, lit: is("my-fair-lady"), waiting: ["devil-wears-prada"],
             notes: [
               { id: "my-fair-lady", text: "My Fair Lady, 1962", dx: 0, dy: -6, anchor: "middle" },
-              { id: "les-miserables-2", text: "Les Misérables, 2017", dx: 0, dy: -6, anchor: "middle" },
+              { id: "waiting:devil-wears-prada", text: "The Devil Wears Prada", dx: 4, dy: -8, anchor: "end" },
             ] },
         ] },
 };

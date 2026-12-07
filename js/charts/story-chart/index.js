@@ -18,7 +18,8 @@
 //   years     zoom the arcs onto a range of years, e.g. [2007, 2027] ("arcs" only)
 //   focus     a period id ("pre" | "mid" | "now") to box and pick out ("arcs" only)
 //   waiting   draw the shows announced but not opened, as dashed arcs up to
-//             today; a note names one as "waiting:<id>" ("arcs" only)
+//             today: true for all, or a list of show ids; a note names one
+//             as "waiting:<id>" ("arcs" only)
 //   productions  ids of later productions to draw as extra arcs, e.g.
 //             ["les-miserables-2"]; a note can name one by that id ("arcs" only)
 
@@ -113,8 +114,9 @@ export function renderStoryChart(container, crossings, opts = {}) {
     gArcs.classed("has-focus", !!onArc);
     arcMarks.classed("is-focus", (e) => e === onArc);
     if (onArc) arcMarks.filter((e) => e === onArc).raise();
-    // The hovered show's playbill, unless it already has one on the chart.
-    const hovered = onArc && !thumbs.some((t) => t.d === onArc) ? placeThumbs([onArc], geo, thumbHeight, undefined, thumbs) : [];
+    // The hovered show's playbill, as large as a step's labelled one, unless
+    // it already has one on the chart.
+    const hovered = onArc && !thumbs.some((t) => t.d === onArc) ? placeThumbs([onArc], geo, topThumbHeight, undefined, thumbs) : [];
     drawThumbs(gHoverThumb, hovered, { delay: 0, dur: reduced ? 0 : 320 });
   };
   // A screen rectangle the tooltip keeps off; `weight` sets how much covering it costs.
@@ -126,7 +128,8 @@ export function renderStoryChart(container, crossings, opts = {}) {
     box: { x: 0, y: 0, width, height },
     find: (p, pointerType) => (layout === "arcs" ? arcFinder.find(p, pointerType)?.d ?? null : markFinder.find(p, pointerType)),
     highlight,
-    html: (d, full) => crossingCard(d.c, "origin", { full }),
+    // Dots show their playbill in the card; arcs and the first show have it on the chart.
+    html: (d, full) => crossingCard(d.c, "origin", { full, playbill: layout !== "arcs" && layout !== "one" }),
     // The tooltip never covers a playbill: the arcs' thumbnails (there only
     // while shown) or the first show's (when it is not faded out).
     // Step text is avoided too, but a playbill is never the one to give way.
@@ -141,8 +144,9 @@ export function renderStoryChart(container, crossings, opts = {}) {
 
   // Sets positions for the scene's layout and draws its axis and labels.
   // Extra arcs a scene asks for: later productions (`productions`, by
-  // production id), and with `waiting`, every show announced for Brazil but
-  // not opened, as an arc from its premiere up to today (key "waiting:<id>").
+  // production id), and with `waiting`, the shows announced for Brazil but
+  // not opened (all of them, or a list of show ids), as an arc from its
+  // premiere up to today (key "waiting:<id>").
   // Each is { c, key, year, lag }; they are drawn and labelled like a show's
   // arc, but are not marks and cannot be hovered.
   const announcedShows = crossings.filter((c) => c.status === "announced");
@@ -153,7 +157,7 @@ export function renderStoryChart(container, crossings, opts = {}) {
       return year ? [{ c: d.c, key: id, year, lag: year - d.c.originYear, shown: true, on: true }] : [];
     });
     const still = waiting
-      ? announcedShows.map((c) => ({ c, key: `waiting:${c.id}`, year: NOW_YEAR, lag: NOW_YEAR - c.originYear, shown: true, on: true, waiting: true }))
+      ? announcedShows.filter((c) => waiting === true || waiting.includes(c.id)).map((c) => ({ c, key: `waiting:${c.id}`, year: NOW_YEAR, lag: NOW_YEAR - c.originYear, shown: true, on: true, waiting: true }))
       : [];
     return [...later, ...still];
   }

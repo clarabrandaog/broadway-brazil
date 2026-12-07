@@ -36,6 +36,9 @@
 /* Theatre pictures rise into place too, once the Brazil ones have gone. */
 .intro-pic.theatre { --off: translateY(45vh); }
 .intro-pic[data-state="on"] { --off: translate(0, 0); opacity: 1; }
+/* The back layer: fainter, under the corner pictures. */
+.intro-pic.back[data-state="on"] { opacity: 0.4; }
+.intro-pic[hidden] { display: none; }
 
 .intro-text { position: relative; z-index: 2; width: min(600px, 100% - 48px); display: grid; }
 .intro-step { grid-area: 1 / 1; align-self: center; will-change: transform, opacity; }
@@ -59,9 +62,6 @@
 .intro-step .intro-hint.is-gone { opacity: 0; transform: none; transition-delay: 0s; }
 .intro-hint-arrow { display: inline-block; margin-left: 4px; animation: intro-hint-bob 1.6s ease-in-out infinite; }
 @keyframes intro-hint-bob { 50% { transform: translateY(4px); } }
-@media (max-width: 599px) {
-  .intro-pic { width: calc(var(--w) * 1.25); height: calc(var(--h) * 0.62); }
-}
 @media (prefers-reduced-motion: reduce) {
   .intro-pic { transition: none !important; }
   .intro-hint-arrow { animation: none; }

@@ -4,7 +4,7 @@
 
 import { loadCopy, applyCopy } from "./copy/apply.js";
 import { loadData } from "./data/load.js";
-import { initCover } from "./sections/cover.js";
+import { initCover, fillCoverPlaybills } from "./sections/cover.js";
 import { initStory } from "./sections/story/index.js";
 import { initExplorer, showLoadError } from "./sections/explorer/index.js";
 
@@ -27,6 +27,7 @@ async function init() {
     showLoadError();
     return;
   }
+  fillCoverPlaybills(data.crossings);
   initStory(copy, data.crossings);
   initExplorer(data.crossings);
 }

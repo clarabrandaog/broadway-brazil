@@ -2,13 +2,14 @@
 // pictures in the corners and the intro text in the middle. Everything
 // follows the scroll; text only ever moves up and down.
 //
-// It opens on its own once the cover is gone: paragraph 1 and the four Brazil
+// It opens on its own once the cover is gone: paragraph 1 and the Brazil
 // pictures come in together, then a hint to scroll. After that everything
 // follows the scroll. Progress `p` runs from 0 to END through the section:
 //   0 to 1      paragraph 1 and the Brazil pictures; the scroll hint goes at HINT_GONE
 //   1           the Brazil pictures swipe off; paragraph 1 rises away
 //   1.3 to 1.6  paragraph 2 rises into place
-//   1.7 to 2.2  the theatre pictures come up: top left, top right, bottom left, bottom right
+//   1.7 to 2.3  the theatre pictures come up: top left, top right, bottom left, bottom right,
+//               with the fainter back layer between them
 //   2.4 to 2.65 the rest ("So, how did it start?") rises in under it
 //   2.9         the theatre pictures swipe off and the text rises away
 
@@ -29,26 +30,88 @@ const T = {
   questionIn: [2.4, 2.65],
 };
 
-// Corner slots, in % of the stage: left, top, width, height, tilt.
+// Picture slots. 0–3: the corners, top left, top right, bottom left, bottom
+// right. 4–7: the fainter layer behind, at the middle of the left, right, top
+// and bottom edges. r: tilt in degrees; hang: the share past the screen's edge.
 const SLOTS = [
-  { x: -7, y: -12, w: 42, h: 56, r: -9 },
-  { x: 67, y: -8, w: 41, h: 55, r: 8 },
-  { x: -9, y: 68, w: 41, h: 55, r: 7 },
-  { x: 63, y: 72, w: 43, h: 58, r: -8 },
+  { r: -9, hang: 0.12 },
+  { r: 8, hang: 0.1 },
+  { r: 7, hang: 0.1 },
+  { r: -8, hang: 0.12 },
+  { at: "left", r: 5, hang: 0.18 },
+  { at: "right", r: -6, hang: 0.18 },
+  { at: "top", r: 3, hang: 0.2 },
+  { at: "bottom", r: -4, hang: 0.2 },
 ];
+const MIN_BACK = 90; // px: a back picture with less room than this is left out
+const ASPECT = 4 / 3; // every picture's width / height
+const GAP = 20; // px kept between a picture and the text, and between pictures
+const TILT = 0.09; // how far a ~9° tilt reaches out, per px of the other side
+const MAX = { w: 0.44, h: 0.6 }; // of the screen, so big screens keep them in scale
 
-// The theatre pictures use the same corners, tilted the other way.
-function pictures(list, group, flip) {
-  return list.map((p, i) => {
+// Each corner's picture as large as it can be without reaching the text: either
+// beside it (in the side margin, down to half the screen) or above or below it
+// (in the top or bottom margin, across to half the screen), whichever is larger.
+function layoutPictures(stage, textBox, cards) {
+  const W = stage.clientWidth;
+  const H = stage.clientHeight;
+  const t = textBox.getBoundingClientRect();
+  const s = stage.getBoundingClientRect();
+  const room = { left: t.left - s.left, right: s.right - t.right, top: t.top - s.top, bottom: s.bottom - t.bottom };
+  cards.forEach((el) => {
+    const i = +el.dataset.i;
+    const { hang, at } = SLOTS[i];
+    if (at) return placeBack(el, at, hang, W, H, room);
+    const isLeft = i % 2 === 0;
+    const isTop = i < 2;
+    const shown = 1 - hang;
+    // Visible reach for a width w: across = w * acrossK, down = w * downK.
+    const acrossK = shown + TILT / ASPECT;
+    const downK = shown / ASPECT + TILT;
+    const side = Math.min((room[isLeft ? "left" : "right"] - GAP) / acrossK, (H / 2 - GAP / 2) / downK);
+    const band = Math.min((room[isTop ? "top" : "bottom"] - GAP) / downK, (W / 2 - GAP / 2) / acrossK);
+    const w = Math.max(0, Math.min(MAX.w * W, MAX.h * H * ASPECT, Math.max(side, band)));
+    const h = w / ASPECT;
+    el.style.setProperty("--w", `${w}px`);
+    el.style.setProperty("--h", `${h}px`);
+    el.style.setProperty("--x", `${isLeft ? -hang * w : W - shown * w}px`);
+    el.style.setProperty("--y", `${isTop ? -hang * h : H - shown * h}px`);
+  });
+}
+
+// A back picture: in the margin on its side of the text, centred along it, as
+// large as that margin allows (it may tuck under the corner pictures).
+function placeBack(el, at, hang, W, H, room) {
+  const shown = 1 - hang;
+  const across = at === "left" || at === "right";
+  const w = across
+    ? Math.min((room[at] - GAP) / (shown + TILT / ASPECT), 0.5 * H * ASPECT, MAX.w * W)
+    : Math.min((room[at] - GAP) / (shown / ASPECT + TILT), 0.4 * W);
+  const h = w / ASPECT;
+  el.hidden = w < MIN_BACK;
+  if (el.hidden) return;
+  el.style.setProperty("--w", `${w}px`);
+  el.style.setProperty("--h", `${h}px`);
+  const x = at === "left" ? -hang * w : at === "right" ? W - shown * w : (W - w) / 2;
+  const y = at === "top" ? -hang * h : at === "bottom" ? H - shown * h : (H - h) / 2;
+  el.style.setProperty("--x", `${x}px`);
+  el.style.setProperty("--y", `${y}px`);
+}
+
+// The theatre pictures use the same slots, tilted the other way. `first` is
+// the slot of the list's first picture (4 for a back layer).
+function pictures(list, group, flip, first = 0) {
+  return list.map((p, k) => {
+    const i = first + k;
     const s = SLOTS[i];
     return pictureCard({
-      className: `intro-pic ${group}`,
+      className: `intro-pic ${group}${first ? " back" : ""}`,
       labelClass: "intro-pic-label",
       folder: INTRO_PICTURES.folder,
       src: p.src,
       label: p.label,
       attrs: { "data-i": i },
-      vars: { x: `${s.x}%`, y: `${s.y}%`, w: `${s.w}%`, h: `${s.h}%`, r: `${flip ? -s.r : s.r}deg`, i },
+      vars: { r: `${flip ? -s.r : s.r}deg`, i },
     });
   }).join("");
 }
@@ -66,6 +129,8 @@ function renderStage(section, html, hint) {
   section.innerHTML = `
     <div class="intro-stage">
       <div class="intro-pics" aria-hidden="true">
+        ${pictures(INTRO_PICTURES.brazilBack || [], "brazil", false, 4)}
+        ${pictures(INTRO_PICTURES.theatreBack || [], "theatre", true, 4)}
         ${pictures(INTRO_PICTURES.brazil, "brazil", false)}
         ${pictures(INTRO_PICTURES.theatre, "theatre", true)}
       </div>
@@ -106,8 +171,12 @@ export function initIntro(section, html, hint = "Scroll to read") {
     el.style.visibility = opacity > 0.01 ? "visible" : "hidden";
   };
 
-  // Pictures switch state at thresholds; CSS animates each move.
-  const picState = (p, i, inAt, goneAt) => (p >= goneAt ? "gone" : p > inAt + i * T.picStagger ? "on" : "off");
+  // Pictures switch state at thresholds; CSS animates each move. The back
+  // layer comes in between the corners, half a step after each.
+  const picState = (p, i, inAt, goneAt) => {
+    const order = i < 4 ? i : i - 4 + 0.5;
+    return p >= goneAt ? "gone" : p > inAt + order * T.picStagger ? "on" : "off";
+  };
 
   const update = () => {
     const box = section.getBoundingClientRect();
@@ -120,7 +189,7 @@ export function initIntro(section, html, hint = "Scroll to read") {
     brazil.forEach((el) => { el.dataset.state = !open ? "off" : p >= T.brazilGone ? "gone" : "on"; });
     s0.classList.toggle("is-open", open);
     hintEl.classList.toggle("is-gone", p > HINT_GONE);
-    theatre.forEach((el, i) => { el.dataset.state = picState(p, i, T.theatreIn, T.theatreGone); });
+    theatre.forEach((el) => { el.dataset.state = picState(p, +el.dataset.i, T.theatreIn, T.theatreGone); });
 
     const out0 = ease(span(p, ...T.para1Out));
     setText(s0, 1 - out0, -lift * out0);
@@ -132,6 +201,15 @@ export function initIntro(section, html, hint = "Scroll to read") {
   };
   onScrollFrame(update, { resize: true });
   update();
+
+  // Pictures fit around the text, so they follow its size and the screen's.
+  const stage = section.querySelector(".intro-stage");
+  const textBox = section.querySelector(".intro-text");
+  const cards = [...brazil, ...theatre];
+  const fit = () => layoutPictures(stage, textBox, cards);
+  new ResizeObserver(fit).observe(stage);
+  new ResizeObserver(fit).observe(textBox);
+  fit();
   document.addEventListener("cover:done", () => {
     open = true;
     // A frame in the closed state first, so the pictures and text animate in.

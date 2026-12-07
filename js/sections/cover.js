@@ -3,7 +3,7 @@
 // story begins. Clicking a playbill swishes it; clicking the background
 // swishes them all. Links straight to the explorer skip the cover.
 
-import { COVER_PLAYBILLS } from "../config/images.js";
+import { COVER_PLAYBILLS, playbillFor } from "../config/images.js";
 import { pictureCard } from "../components/picture-card.js";
 import { prefersReducedMotion } from "../lib/motion.js";
 import { random } from "../lib/math.js";
@@ -12,17 +12,35 @@ const EXPLORER_LINK = /^#(explore|shores|lag)$/;
 const ENTER_MS = 1800;
 const LEAVE_MS = 900;
 
+// The cards go up at once, as placeholders; fillCoverPlaybills() puts in each
+// show's playbill when the data has loaded.
 function renderPlaybills(wall) {
   wall.innerHTML = COVER_PLAYBILLS.items.map((p, i) => pictureCard({
     className: "playbill",
     labelClass: "playbill-label",
-    folder: COVER_PLAYBILLS.folder,
-    src: p.src,
-    label: `Playbill ${String(i + 1).padStart(2, "0")}`,
+    label: "Playbill",
     vars: { x: `${p.x}%`, y: `${p.y}%`, s: p.s, r: `${p.r}deg`, i },
-    eager: true,
+    attrs: { "data-show": p.show || "" },
   })).join("");
   return [...wall.querySelectorAll(".playbill")];
+}
+
+// Each card's playbill, from the show's "playbill" field in the data, or its
+// title when it has none yet. Call after the data has loaded.
+export function fillCoverPlaybills(crossings) {
+  const titles = new Map(crossings.map((c) => [c.id, c.title]));
+  document.querySelectorAll(".cover .playbill[data-show]").forEach((card) => {
+    const id = card.dataset.show;
+    const src = id && playbillFor(id);
+    if (src) {
+      const img = new Image();
+      img.alt = "";
+      img.src = src;
+      card.replaceChildren(img);
+    } else if (titles.has(id)) {
+      card.querySelector(".playbill-label").textContent = titles.get(id);
+    }
+  });
 }
 
 // A card's offset from its slot, as CSS variables, so its transition moves it.
