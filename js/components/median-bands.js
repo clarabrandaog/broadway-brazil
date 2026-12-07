@@ -1,6 +1,6 @@
 // The typical wait in each period: a line at the median, a light band for
-// the middle half of shows, and the value written at the top of the period
-// (where the plot is empty, so the marks near the line stay readable).
+// the middle half of shows, and the value written above the plot, over the
+// period's years, so no mark ever sits under it.
 
 import { plural } from "../lib/format.js";
 
@@ -23,13 +23,16 @@ export function drawMedianBands(g, { groups, x, y, top, narrow }) {
   }
 }
 
-// On narrow screens the last two periods are too close, so the last label drops a row.
+// Labels sit in a band above the plot, LABEL_BAND tall (NARROW_BAND on narrow
+// screens, where the last two periods are too close, so the middle one rises a row).
+export const LABEL_BAND = 46;
+export const NARROW_BAND = 88;
 function drawLabel(g, p, med, x0, x1, top, narrow) {
   const cx = (x0 + x1) / 2;
-  const row = narrow && p.id === "now" ? 46 : 0;
-  g.append("text").attr("class", "median-kicker").attr("x", cx).attr("y", top + 12 + row)
+  const row = narrow && p.id === "mid" ? -42 : 0;
+  g.append("text").attr("class", "median-kicker").attr("x", cx).attr("y", top - 30 + row)
     .text(x1 - x0 > 90 ? "typical wait" : "typical");
-  g.append("text").attr("class", "median-label").attr("x", cx).attr("y", top + 32 + row)
+  g.append("text").attr("class", "median-label").attr("x", cx).attr("y", top - 10 + row)
     .text(plural(med, "yr"));
 }
 

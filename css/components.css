@@ -32,12 +32,9 @@
   flex-wrap: wrap;
   align-items: flex-end;
   gap: 10px 18px;
-  margin: 22px 0 14px;
-  padding: 12px 0;
-  border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
+  margin: 22px 0 24px;
 }
-.filters label, .basis-label {
+.filters label {
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -55,10 +52,7 @@
   padding: 6px 28px 6px 10px;
   min-height: 36px;
 }
-.basis, .segmented { display: flex; align-items: flex-end; gap: 0; flex-wrap: wrap; }
-.segmented { margin-top: 16px; }
-.basis-label { width: 100%; margin-bottom: 4px; }
-.basis button, .segmented button, .reset {
+.reset {
   font: 14px var(--sans);
   color: var(--ink);
   background: var(--surface);
@@ -67,9 +61,6 @@
   min-height: 36px;
   cursor: pointer;
 }
-.basis button:first-of-type, .segmented button:first-of-type { border-radius: 6px 0 0 6px; }
-.basis button:last-of-type, .segmented button:last-of-type { border-radius: 0 6px 6px 0; border-left: 0; }
-.basis button[aria-pressed="true"], .segmented button[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
 .reset { border-radius: 6px; margin-left: auto; color: var(--ink-2); }
 
 /* Legend (components/legend.js) */
@@ -92,6 +83,35 @@
 .key-year { fill: var(--surface); stroke: var(--ink-2); stroke-width: 1.25; }
 .key-ghost { fill: var(--surface); stroke: var(--ghost); stroke-width: 1.25; stroke-dasharray: 2 1.5; }
 
+/* Venue key, shared by the story and the explorer (components/venue-key.js):
+   one bordered row per venue, its mark, name and count. */
+.key-row {
+  display: inline-grid;
+  grid-template-columns: auto auto auto;
+  align-items: center;
+  gap: 0 8px;
+  padding: 4px 10px 4px 6px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: none;
+  font: 13px var(--sans);
+  color: var(--ink);
+  cursor: pointer;
+  transition: opacity 0.2s, border-color 0.2s;
+}
+.key-row:hover, .key-row[aria-pressed="true"] { border-color: var(--ink-2); }
+.key-row.is-dim { opacity: 0.4; }
+.key-row.is-empty .key-count { color: var(--ink-3); }
+.key-arc { fill: none; stroke-width: 2; stroke-linecap: round; }
+.key-row.venue-broadway .key-arc { stroke: var(--broadway); }
+.key-row.venue-off-broadway .key-arc { stroke: var(--off-broadway); }
+.key-row.venue-west .key-arc { stroke: var(--west); }
+.key-count { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink-2); min-width: 2ch; text-align: right; }
+@media (max-width: 599px) {
+  .key-row { padding: 2px 8px 2px 5px; gap: 0 6px; font-size: 12px; }
+  .key-row svg { width: 20px; height: 11px; }
+}
+
 /* Axes, ticks and year rules (components/value-axis.js, components/year-rules.js) */
 .tick { stroke: var(--rule-strong); }
 .tick-label { font: 12px var(--sans); fill: var(--ink-2); text-anchor: middle; font-variant-numeric: tabular-nums; }
@@ -103,8 +123,6 @@
 .axis-title { font: 600 12px var(--sans); letter-spacing: 0.06em; text-transform: uppercase; fill: var(--ink-2); }
 .axis-note { font: 12px var(--sans); fill: var(--ink-3); }
 .column-rule { stroke: var(--rule); }
-.column-label { font: 12px var(--sans); fill: var(--ink-2); text-anchor: middle; }
-.column-label.sub { fill: var(--ink-3); }
 
 /* Period medians: band and line (components/median-bands.js) */
 .iqr { fill: var(--ink); fill-opacity: 0.05; }

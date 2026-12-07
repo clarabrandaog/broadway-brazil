@@ -1,11 +1,10 @@
-// The explorer's filter row: three selects, "Wait from", and Reset.
+// The explorer's filter row: three selects and Reset.
 // Each control writes to the shared explorer state, then calls onChange.
 
 import { VENUE_GROUPS } from "../../data/crossings.js";
 import { state, resetFilters } from "../../data/explorer-state.js";
 import { UI } from "../../copy/ui-words.js";
 import { fillSelect } from "../../components/select.js";
-import { toggleGroup } from "../../components/toggle-group.js";
 
 const SELECTS = { decade: "f-decade", city: "f-city", venue: "f-venue" };
 const $ = (id) => document.getElementById(id);
@@ -43,11 +42,6 @@ export function initFilters(crossings, onChange) {
       onChange();
     });
   }
-
-  toggleGroup(document.querySelectorAll("[data-basis]"), "basis", (basis) => {
-    state.basis = basis;
-    onChange();
-  });
 
   $("f-reset").addEventListener("click", () => {
     resetFilters();

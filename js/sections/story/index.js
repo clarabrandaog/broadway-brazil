@@ -7,7 +7,7 @@ import { renderStepCards } from "../../components/step-cards.js";
 import { onScrollFrame, onWidthChange } from "../../lib/motion.js";
 import { initIntro } from "../intro.js";
 import { SCENES, FALLBACK, BEFORE } from "./scenes.js";
-import { renderStoryLegend } from "./legend.js";
+import { renderVenueKey } from "../../components/venue-key.js";
 
 // The chart's height: on phones the cards scroll over the chart, so it can
 // use most of the screen.
@@ -41,12 +41,12 @@ export function initStory(copy, crossings) {
 
   // The paragraphs under the story's own heading, before Step 1, are the intro.
   const introHtml = copy.html(steps[0].parent);
-  if (introHtml) initIntro(document.getElementById("story-intro"), introHtml);
+  if (introHtml) initIntro(document.getElementById("story-intro"), introHtml, copy.plain("Scroll hint") || "Scroll to read");
 
   const stepEls = renderStepCards(stepsEl, steps, (n) => !!SCENES[n]?.phases);
   const stepEl = (n) => stepEls.find((el) => +el.dataset.step === n);
 
-  const legend = renderStoryLegend(graphic.querySelector(".story-legend"), { onFocus: (key) => chart?.focusVenue(key) });
+  const legend = renderVenueKey(graphic.querySelector(".story-legend"), { onFocus: (key) => chart?.focusVenue(key) });
 
   let chart = null;
   let activeStep = null;

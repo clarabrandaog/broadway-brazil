@@ -246,7 +246,13 @@ export function renderStoryChart(container, crossings, opts = {}) {
     dots.filter((d) => d.on).raise();
 
     const settle = DUR + arriving.length * stagger;
-    if (layout === "arcs") arcMarks = drawArcs(gArcs, arcShows, { dur: DUR, delay: () => DUR * 0.5 });
+    if (layout === "arcs") {
+      arcMarks = drawArcs(gArcs, arcShows, { dur: DUR, delay: () => DUR * 0.5 });
+      // A labelled arc is drawn heavier, so its label and playbill point at it.
+      const labelled = new Set((spec.notes || []).map((n) => n.id));
+      arcMarks.classed("is-noted", (d) => labelled.has(d.key || d.c.id));
+      arcMarks.filter(".is-noted").raise();
+    }
     // The labelled musical of each step shows its playbill, with the label above it.
     // (A note with `playbill: false` is a label only.)
     const noted = new Set((spec.notes || []).filter((n) => n.playbill !== false).map((n) => n.id));

@@ -9,7 +9,7 @@ import { svgFrame } from "../components/svg-frame.js";
 import { appendShowMark, markClass } from "../components/show-mark.js";
 import { drawValueAxis } from "../components/value-axis.js";
 import { drawYearLabels, drawYearRules } from "../components/year-axis.js";
-import { drawMedianBands } from "../components/median-bands.js";
+import { drawMedianBands, LABEL_BAND, NARROW_BAND } from "../components/median-bands.js";
 import { attachHover, pointFinder, focusHighlighter } from "../components/hover.js";
 import { crossingCard } from "../components/crossing-card.js";
 
@@ -21,9 +21,10 @@ const NOTES = [
 export function renderLag(container, crossings, { basis = "origin" } = {}) {
   const width = container.clientWidth;
   const narrow = width < 600;
-  const height = narrow ? Math.max(400, Math.round(width * 1.1)) : Math.min(560, Math.round(width * 0.52));
+  const band = narrow ? NARROW_BAND : LABEL_BAND; // the typical-wait labels, above the plot
+  const height = (narrow ? Math.max(400, Math.round(width * 1.1)) : Math.min(560, Math.round(width * 0.52))) + band;
   const ghostW = narrow ? 56 : 92;
-  const m = { top: 30, right: ghostW + 10, bottom: 44, left: narrow ? 34 : 44 };
+  const m = { top: 30 + band, right: ghostW + 10, bottom: 44, left: narrow ? 34 : 44 };
   const base = height - m.bottom;
 
   const opened = crossings.filter((c) => c.status === "opened");
@@ -42,13 +43,14 @@ export function renderLag(container, crossings, { basis = "origin" } = {}) {
   drawValueAxis(svg.append("g").attr("class", "grid"), {
     y, ticks: y.ticks(narrow ? 5 : 10), x1: m.left, x2: width - 8, labelX: m.left - 8, zeroLine: true,
     title: basis === "first_staged" ? "Years waited since first staging" : "Years waited since the original run",
-    titleY: m.top - 14,
+    titleY: m.top - band - 14,
   });
   drawYearLabels(svg.append("g"), {
     x, y: base + 20,
     ticks: narrow ? [1960, 1980, 2000, 2026] : [1960, 1970, 1980, 1990, 2000, 2010, 2020, 2026],
   });
-  svg.append("text").attr("class", "axis-note").attr("x", width - m.right).attr("y", height - 6).attr("text-anchor", "end")
+  // The year axis's title, centred under the years (not under the waiting column).
+  svg.append("text").attr("class", "axis-note").attr("x", (m.left + width - ghostW - 4) / 2).attr("y", height - 6).attr("text-anchor", "middle")
     .text("Year of first Brazilian opening");
   drawYearRules(svg.append("g"), { x, y1: m.top, y2: base });
 
@@ -59,8 +61,10 @@ export function renderLag(container, crossings, { basis = "origin" } = {}) {
   const gx0 = width - ghostW;
   const gxMid = gx0 + ghostW / 2 - 4;
   svg.append("line").attr("class", "column-rule").attr("x1", gx0 - 4).attr("x2", gx0 - 4).attr("y1", m.top).attr("y2", base);
-  svg.append("text").attr("class", "column-label").attr("x", gxMid).attr("y", base + 18).text(narrow ? "Waiting" : "Still waiting");
-  if (!narrow) svg.append("text").attr("class", "column-label sub").attr("x", gxMid).attr("y", base + 32).text("wait so far");
+  // Its header sits with the typical waits, above the plot: how many shows
+  // announced for Brazil are still waiting (they are placed by their wait so far).
+  svg.append("text").attr("class", "median-kicker").attr("x", gxMid).attr("y", m.top - 30).text(narrow ? "waiting" : "still waiting");
+  const waitingCount = svg.append("text").attr("class", "median-label").attr("x", gxMid).attr("y", m.top - 10);
 
   const pts = opened.map((c) => ({ c, x: x(c.opened.t), y: y(lagOf(c, basis)), on: true }));
   const ghostPts = ghosts.map((c) => ({ c, y: y(waitSoFar(c, basis)), on: true }));
@@ -107,6 +111,8 @@ export function renderLag(container, crossings, { basis = "origin" } = {}) {
         groups: valuesByPeriod(lit, (d) => d.c.opened.year, (d) => lagOf(d.c, basis)),
         x, y, top: m.top, narrow,
       });
+      const waiting = pts.filter((d) => d.on && d.c.status === "announced").length;
+      waitingCount.text(narrow ? waiting : `${waiting} ${waiting === 1 ? "show" : "shows"}`);
       drawNotes();
       return api;
     },

@@ -8,7 +8,7 @@ import { pictureCard } from "../components/picture-card.js";
 import { prefersReducedMotion } from "../lib/motion.js";
 import { random } from "../lib/math.js";
 
-const EXPLORER_LINK = /^#(explore|shores|lag|producers)$/;
+const EXPLORER_LINK = /^#(explore|shores|lag)$/;
 const ENTER_MS = 1800;
 const LEAVE_MS = 900;
 
@@ -108,6 +108,8 @@ export function initCover() {
     cover.hidden = true;
     document.body.classList.remove("is-covered");
     window.scrollTo({ top: 0, behavior: "instant" });
+    // The intro waits for this to bring in its first text and pictures.
+    document.dispatchEvent(new CustomEvent("cover:done"));
     const intro = document.getElementById("story-intro");
     if (intro && !intro.hidden) {
       intro.setAttribute("tabindex", "-1");

@@ -8,8 +8,6 @@ export const UI = {
     ["Opened in", "All decades"],
     ["City", "All cities", "City not recorded"],
     ["Origin", "All origins"],
-    ["Wait from", "Original run", "First staging"],
-    ["Group by", "Producer", "City"],
     ["Reset"],
     ["Show the data as a table"],
   ],

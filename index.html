@@ -47,13 +47,12 @@
     </div>
 
     <nav class="views" aria-label="Views">
-      <button type="button" class="view-tab" data-view="shores" aria-pressed="true">Two shores</button>
+      <button type="button" class="view-tab" data-view="shores" aria-pressed="true">The shows</button>
       <button type="button" class="view-tab" data-view="lag" aria-pressed="false">The lag</button>
-      <button type="button" class="view-tab" data-view="producers" aria-pressed="false">Who brings them</button>
     </nav>
 
     <section class="view-intro" id="intro-shores">
-      <div data-copy="Explore it yourself > Tab: Two shores > Explanation">
+      <div data-copy="Explore it yourself > Tab: The shows > Explanation">
         <p>Each line joins a show's original opening, on the top line, to its first Brazilian production, on the bottom line. Steeper lines mean shorter waits.</p>
       </div>
     </section>
@@ -63,19 +62,6 @@
       </div>
       <div class="caveat" data-copy="Explore it yourself > Tab: The lag > Caveat">
         <p>2000 is marked as the start of large licensed productions. The data doesn't yet record which productions copied the original staging, so the chart can't check this show by show.</p>
-      </div>
-    </section>
-    <section class="view-intro" id="intro-producers" hidden>
-      <div data-copy="Explore it yourself > Tab: Who brings them > Explanation">
-        <p>The same shows in rows, by producer or by city, placed by years waited.</p>
-      </div>
-      <div class="caveat" data-copy="Explore it yourself > Tab: Who brings them > Caveat">
-        <p>A co-production appears in each partner's row. The short vertical line in a row marks its typical wait, drawn when the row has at least three shows that opened.</p>
-      </div>
-      <div class="segmented" role="group" aria-label="Group rows by">
-        <span class="basis-label" data-ui="controls.4.0">Group by</span>
-        <button type="button" data-group="producer" aria-pressed="true" data-ui="controls.4.1">Producer</button>
-        <button type="button" data-group="city" aria-pressed="false" data-ui="controls.4.2">City</button>
       </div>
     </section>
 
@@ -89,25 +75,19 @@
       <label><span data-ui="controls.2.0">Origin</span>
         <select id="f-venue"></select>
       </label>
-      <div class="basis" role="group" aria-label="Measure the wait from">
-        <span class="basis-label" data-ui="controls.3.0">Wait from</span>
-        <button type="button" data-basis="origin" aria-pressed="true" data-ui="controls.3.1">Original run</button>
-        <button type="button" data-basis="first_staged" aria-pressed="false" data-ui="controls.3.2">First staging</button>
-      </div>
-      <button type="button" id="f-reset" class="reset" data-ui="controls.5.0">Reset</button>
+      <button type="button" id="f-reset" class="reset" data-ui="controls.3.0">Reset</button>
     </form>
-
-    <div class="legend" aria-label="Legend" data-legend="broadway off-broadway west ghost | exact year"></div>
 
     <figure class="chart-figure">
       <div id="chart" class="chart"></div>
+      <div id="explore-legend" class="legend explore-legend" aria-label="Legend"></div>
       <figcaption id="count" class="count"></figcaption>
     </figure>
 
     <section class="periods" id="periods" aria-label="Typical wait by period of Brazilian opening"></section>
 
     <details class="table-view">
-      <summary data-ui="controls.6.0">Show the data as a table</summary>
+      <summary data-ui="controls.4.0">Show the data as a table</summary>
       <div class="table-wrap">
         <table>
           <thead>
@@ -125,7 +105,7 @@
       <p>Coverage runs from 1962 to December 2026. No complete record of Brazilian productions exists. This list was assembled from the sources below, and building that record is the subject of my thesis. Expect gaps, especially before 2016, when city, theatre and producer are often not recorded.</p>
     </div>
     <div data-copy="About the data > Definitions">
-      <p><strong>Original run</strong> is the first full commercial English-language production. <strong>First staging</strong> counts any earlier staging, such as tryouts or non-English premieres. Years waited are whole years. Dates are shown only as precisely as they are known: a year, a month or a day.</p>
+      <p>Years waited are counted from the <strong>original run</strong>: the first full commercial English-language production, not earlier tryouts or non-English premieres. Years waited are whole years. Dates are shown only as precisely as they are known: a year, a month or a day.</p>
     </div>
     <h3>Sources</h3>
     <div data-copy="About the data > Sources">

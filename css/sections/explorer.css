@@ -13,4 +13,17 @@
 .chart-figure { margin: 0; }
 .chart { width: 100%; min-height: 360px; position: relative; }
 .chart svg { display: block; overflow: visible; touch-action: manipulation; }
-.count { font-size: 13px; color: var(--ink-2); margin-top: 6px; }
+.count { font-size: 13px; color: var(--ink-2); margin-top: 6px; text-align: center; }
+
+/* Colour key, under the chart, as in the story (components/venue-key.js):
+   pointing at a venue fades the other venues' shows. */
+.explore-legend { justify-content: center; align-items: center; gap: 6px; margin: 12px 0 0; }
+.explore-legend .key-sep { margin: 0 8px; }
+.explore-legend .key { font-size: 12px; }
+.explore-legend :is(.only-shores, .only-lag) { display: contents; }
+body:not([data-view="shores"]) .explore-legend .only-shores,
+body:not([data-view="lag"]) .explore-legend .only-lag { display: none; }
+.chart :is(.crossing, .dot) > * { transition: opacity 0.2s; }
+.chart svg[data-venue-focus="broadway"] :is(.crossing, .dot):not(.venue-broadway) > *,
+.chart svg[data-venue-focus="off-broadway"] :is(.crossing, .dot):not(.venue-off-broadway) > *,
+.chart svg[data-venue-focus="west"] :is(.crossing, .dot):not(.venue-west) > * { opacity: 0.1; }

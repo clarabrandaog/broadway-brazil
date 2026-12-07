@@ -1,7 +1,7 @@
-// A group of buttons where one is pressed: view tabs, "Wait from", "Group by".
-// Each button carries its value in a data attribute, e.g. data-basis="origin".
+// A group of buttons where one is pressed: the explorer's view tabs.
+// Each button carries its value in a data attribute, e.g. data-view="lag".
 
-// buttons: the buttons; attr: the data attribute name ("basis" for data-basis).
+// buttons: the buttons; attr: the data attribute name ("view" for data-view).
 // onPick(value) runs when the reader picks a different button.
 export function toggleGroup(buttons, attr, onPick) {
   const list = [...buttons];

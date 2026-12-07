@@ -3463,28 +3463,6 @@
         ]
     },
     {
-        "id": "anything-goes-1",
-        "show_id": "anything-goes",
-        "title_pt": "Anything Goes",
-        "production_number": 1,
-        "announced": "2021-11",
-        "announced_precision": "month",
-        "opened": null,
-        "opened_precision": null,
-        "city": null,
-        "theatre": null,
-        "producer": "Atelier de Cultura / Bic Produções",
-        "translator": null,
-        "notes": "Listed in the 2022 agenda",
-        "sources": [
-            {
-                "label": "A Broadway é Aqui: Atelier de Cultura e Bic Produções abrem audição para montagem nacional de “Anything Goes”",
-                "url": "https://abroadwayeaqui.com.br/atelier-de-cultura-e-bic-producoes-abrem-audicao-para-montagem-nacional-de-anything-goes/",
-                "date": "2021-11-18"
-            }
-        ]
-    },
-    {
         "id": "murder-for-two-1",
         "show_id": "murder-for-two",
         "title_pt": "Assassinato para Dois",
@@ -5099,50 +5077,6 @@
         ]
     },
     {
-        "id": "carousel-1",
-        "show_id": "carousel",
-        "title_pt": "Carousel",
-        "production_number": 1,
-        "announced": "2018-11",
-        "announced_precision": "month",
-        "opened": null,
-        "opened_precision": null,
-        "city": null,
-        "theatre": null,
-        "producer": null,
-        "translator": null,
-        "notes": "Malu Rodrigues announced; no opening found; verify",
-        "sources": [
-            {
-                "label": "A Broadway é Aqui: Malu Rodrigues será estrela de “Carousel”",
-                "url": "https://abroadwayeaqui.com.br/malu-rodrigues-sera-estrela-de-carousel/",
-                "date": "2018-11-27"
-            }
-        ]
-    },
-    {
-        "id": "the-wiz-1",
-        "show_id": "the-wiz",
-        "title_pt": "The Wiz",
-        "production_number": 1,
-        "announced": "2019-01",
-        "announced_precision": "month",
-        "opened": null,
-        "opened_precision": null,
-        "city": null,
-        "theatre": null,
-        "producer": null,
-        "translator": null,
-        "notes": null,
-        "sources": [
-            {
-                "label": "A Broadway é Aqui: Agenda 2019: Saiba o que estreia e reestreia no eixo Rio-SP",
-                "url": "https://abroadwayeaqui.com.br/agenda-2019-saiba-o-que-estreia-e-reestreia-no-eixo-rio-sp/",
-                "date": "2019-01-01"
-            }
-        ]
-    },
-    {
         "id": "king-kong-1",
         "show_id": "king-kong",
         "title_pt": "King Kong",
@@ -5214,121 +5148,6 @@
         ]
     },
     {
-        "id": "little-shop-of-horrors-3",
-        "show_id": "little-shop-of-horrors",
-        "title_pt": "A Pequena Loja dos Horrores",
-        "production_number": 3,
-        "announced": "2024-01",
-        "announced_precision": "month",
-        "opened": null,
-        "opened_precision": null,
-        "city": null,
-        "theatre": null,
-        "producer": "Estamos Aqui Produções / Touché Entretenimento",
-        "translator": null,
-        "notes": "Directed by Tadeu Aguiar; listed in the 2024 and 2026 agendas",
-        "sources": [
-            {
-                "label": "A Broadway é Aqui: 2024: Saiba o que estreia e reestreia no teatro musical",
-                "url": "https://abroadwayeaqui.com.br/teatro-musical-em-2024/",
-                "date": "2024-01-01"
-            }
-        ]
-    },
-    {
-        "id": "memphis-1",
-        "show_id": "memphis",
-        "title_pt": "Memphis",
-        "production_number": 1,
-        "announced": "2024-01",
-        "announced_precision": "month",
-        "opened": null,
-        "opened_precision": null,
-        "city": null,
-        "theatre": null,
-        "producer": "Estamos Aqui Produções",
-        "translator": null,
-        "notes": null,
-        "sources": [
-            {
-                "label": "A Broadway é Aqui: 2024: Saiba o que estreia e reestreia no teatro musical",
-                "url": "https://abroadwayeaqui.com.br/teatro-musical-em-2024/",
-                "date": "2024-01-01"
-            }
-        ]
-    },
-    {
-        "id": "kinky-boots-1",
-        "show_id": "kinky-boots",
-        "title_pt": "Kinky Boots – O Musical",
-        "production_number": 1,
-        "announced": "2024-02",
-        "announced_precision": "month",
-        "opened": null,
-        "opened_precision": null,
-        "city": "São Paulo",
-        "theatre": "Teatro Liberdade",
-        "producer": "Bacana Produtora / Mosaico Produções",
-        "translator": null,
-        "notes": "Dated for 29 May 2024, then postponed (2025 agenda)",
-        "sources": [
-            {
-                "label": "A Broadway é Aqui: Thiago Fragoso é o primeiro nome anunciado para montagem brasileira de Kinky Boots",
-                "url": "https://abroadwayeaqui.com.br/thiago-fragoso-e-o-primeiro-nome-anunciado-para-montagem-brasileira-de-kinky-boots/",
-                "date": "2024-02-23"
-            },
-            {
-                "label": "A Broadway é Aqui: 2025: Saiba o que estreia e reestreia no teatro musical",
-                "url": "https://abroadwayeaqui.com.br/2025-saiba-o-que-estreia-e-reestreia-no-teatro-musical/",
-                "date": "2025-01-01"
-            }
-        ]
-    },
-    {
-        "id": "guys-and-dolls-1",
-        "show_id": "guys-and-dolls",
-        "title_pt": "Guys and Dolls",
-        "production_number": 1,
-        "announced": "2025-01",
-        "announced_precision": "month",
-        "opened": null,
-        "opened_precision": null,
-        "city": "São Paulo",
-        "theatre": null,
-        "producer": "Livre Entretenimento",
-        "translator": null,
-        "notes": "Marisa Orth",
-        "sources": [
-            {
-                "label": "A Broadway é Aqui: 2025: Saiba o que estreia e reestreia no teatro musical",
-                "url": "https://abroadwayeaqui.com.br/2025-saiba-o-que-estreia-e-reestreia-no-teatro-musical/",
-                "date": "2025-01-01"
-            }
-        ]
-    },
-    {
-        "id": "jekyll-and-hyde-2",
-        "show_id": "jekyll-and-hyde",
-        "title_pt": "O Médico e o Monstro",
-        "production_number": 2,
-        "announced": "2025-01",
-        "announced_precision": "month",
-        "opened": null,
-        "opened_precision": null,
-        "city": "São Paulo",
-        "theatre": null,
-        "producer": null,
-        "translator": null,
-        "notes": null,
-        "sources": [
-            {
-                "label": "A Broadway é Aqui: 2025: Saiba o que estreia e reestreia no teatro musical",
-                "url": "https://abroadwayeaqui.com.br/2025-saiba-o-que-estreia-e-reestreia-no-teatro-musical/",
-                "date": "2025-01-01"
-            }
-        ]
-    },
-    {
         "id": "the-cher-show-1",
         "show_id": "the-cher-show",
         "title_pt": "The Cher Show",
@@ -5343,11 +5162,6 @@
         "translator": null,
         "notes": "Listed in the 2025 and 2026 agendas",
         "sources": [
-            {
-                "label": "A Broadway é Aqui: 2025: Saiba o que estreia e reestreia no teatro musical",
-                "url": "https://abroadwayeaqui.com.br/2025-saiba-o-que-estreia-e-reestreia-no-teatro-musical/",
-                "date": "2025-01-01"
-            },
             {
                 "label": "A Broadway é Aqui: Musicais 2026: Saiba o que estreia e reestreia no eixo Rio-SP",
                 "url": "https://abroadwayeaqui.com.br/musicais-2026-saiba-o-que-estreia-e-reestreia-no-eixo-rio-sp/",

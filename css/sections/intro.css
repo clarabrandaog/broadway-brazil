@@ -42,9 +42,31 @@
 .intro-step p { margin: 0 0 0.9em; font: clamp(19px, 2.1vw, 22px)/1.6 var(--serif); }
 
 .intro-question p { font-weight: 700; }
+
+/* Opening: paragraph 1 rises in as the Brazil pictures land, one after
+   another; then the scroll hint, which leaves once the reader scrolls. */
+.intro-step[data-step="0"] > p { transition: opacity 0.8s, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.intro-step[data-step="0"]:not(.is-open) > p { opacity: 0; transform: translateY(16px); }
+.intro-pic.brazil[data-state="on"] { transition-delay: calc(var(--i) * 140ms + 120ms); }
+.intro-step .intro-hint {
+  margin: 1.8em 0 0;
+  font: 12px var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  transition-delay: 1.3s;
+}
+.intro-step .intro-hint.is-gone { opacity: 0; transform: none; transition-delay: 0s; }
+.intro-hint-arrow { display: inline-block; margin-left: 4px; animation: intro-hint-bob 1.6s ease-in-out infinite; }
+@keyframes intro-hint-bob { 50% { transform: translateY(4px); } }
 @media (max-width: 599px) {
   .intro-pic { width: calc(var(--w) * 1.25); height: calc(var(--h) * 0.62); }
 }
 @media (prefers-reduced-motion: reduce) {
   .intro-pic { transition: none !important; }
+  .intro-hint-arrow { animation: none; }
 }
+
+/* The intro stage's last screen is empty once its text has gone, so the story
+   starts under it: the chart pins as soon as the intro lets go. */
+.intro:not([hidden]) + .story { margin-top: -100vh; margin-top: -100svh; }

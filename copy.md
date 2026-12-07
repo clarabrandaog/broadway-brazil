@@ -34,6 +34,10 @@ By Clara Brandão
 
 Start reading
 
+## Scroll hint
+
+Scroll to read
+
 ---
 
 # The beginning
@@ -52,7 +56,7 @@ Chart: One big dot, My Fair Lady, on a zoomed-in timeline, with an arc from New 
 
 ### Step 2: Few, and fast
 
-Until 1999, only ⟨20⟩ other musicals from Broadway and London had also opened on Brazil. Most were recent hits, and they came quickly: *Hello, Dolly!* in ⟨2⟩ year, *Jesus Christ Superstar* in ⟨1⟩, *Hair* in ⟨2⟩. The typical wait then was ⟨3⟩ years. At that time, the rights aquisition process was done by producers traveling to New York to negotiate rights directly with Broadway producers, authors, and agencies. These contracts granted liberties to translate and culturally adapt books or lyrics, and to develop original sets.
+Until 1999, only ⟨20⟩ other musicals from Broadway and London had also opened in Brazil. Most were recent hits, and they came quickly: *Hello, Dolly!* in ⟨2⟩ years, *Jesus Christ Superstar* in ⟨1⟩, *Hair* in ⟨2⟩. The typical wait then was ⟨3⟩ years. At that time, the rights aquisition process was done by producers traveling to New York to negotiate rights directly with Broadway producers, authors, and agencies. These contracts granted liberties to translate and culturally adapt books or lyrics, and to develop original sets.
 
 Chart: The shows that opened before 2000 drop in and pile up by year. My Fair Lady stays outlined.
 
@@ -122,20 +126,18 @@ Chart: Same zoom as Wicked. Yank's single arc, from Off-Broadway 2010 to Rio 201
 
 ### Step 12: São Paulo
 
-Clearly the city responsible for most of the revenue and the market around musical theatre in Brazil, most Broadway shows open first in São Paulo: ⟨87⟩ of ⟨126⟩. They're not all, though: Curitiba and Santo André both had premieres of new shows. Rio de Janeiro had ⟨37⟩, ⟨11⟩ of which later transferred to São Paulo. 
+Clearly the city responsible for most of the revenue and the market around musical theatre in Brazil, most Broadway shows open first in São Paulo: ⟨87⟩ of ⟨126⟩. They're not all, though: Curitiba and Santo André both had Brazilian premieres of new shows. Rio de Janeiro had ⟨37⟩, ⟨11⟩ of which later transferred to São Paulo. 
 
 Chart: The dots sort into cities: São Paulo, Rio, other cities, and not recorded.
 
 
 ### Step 13: What comes next
 
-And the line keeps moving. ⟨18⟩ more musicals have been announced for Brazil and haven't opened yet. *Anything Goes* has waited ⟨92⟩ years since its premiere; *The Devil Wears Prada* was announced this year.
+And the line keeps moving. From ⟨3⟩ years in the early decades to ⟨16⟩ in the 2000s, the typical wait has now dropped to ⟨11⟩, and the newest hits are coming faster than ever, with ⟨12⟩ more musicals announced and ⟨3⟩ already set for next year. *The Devil Wears Prada*, which opened in London in ⟨2024⟩, is set to open in São Paulo in February ⟨2027⟩, before it has even reached Broadway.
 
-Since *My Fair Lady* in ⟨1962⟩, ⟨126⟩ musicals have made the crossing. For me, it all comes back to one of them, in ⟨2017⟩.
+Since *My Fair Lady* in ⟨1962⟩, ⟨126⟩ musicals have made their way to Brazil. And the trend doesn't seem to be stopping any time soon.
 
-<!-- Work in progress: a first draft of the closing, to rewrite in your own words. The chart moves in three beats as this card scrolls: the shows still waiting, then every crossing at once, then only My Fair Lady and your Les Misérables. -->
-
-Chart: First, the 18 announced shows as dashed arcs that leave their premiere and stop at today, still waiting; Anything Goes and The Devil Wears Prada are labelled. Then every crossing lights up at once. Last, only two stay: My Fair Lady, 1962, and Les Misérables, 2017, each with its playbill.
+Chart: First, the 12 announced shows as dashed arcs that leave their premiere and stop at today, still waiting, beside My Fair Lady's arc; My Fair Lady and The Devil Wears Prada are labelled. Then every crossing lights up at once. Last, only two stay: My Fair Lady, 1962, and Les Misérables, 2017, each with its playbill.
 
 ---
 
@@ -147,8 +149,6 @@ Chart: First, the 18 announced shows as dashed arcs that leave their premiere an
 - Opened in: All decades
 - City: All cities / City not recorded
 - Origin: All origins
-- Wait from: Original run / First staging
-- Group by: Producer / City
 - Reset
 - Show the data as a table
 
@@ -184,7 +184,7 @@ Coverage runs from ⟨1962⟩ to December ⟨2026⟩. No complete record of Braz
 
 ## Definitions
 
-**Original run** is the first full commercial English-language production. **First staging** counts any earlier staging, such as tryouts or non-English premieres. Years waited are whole years. Dates are shown only as precisely as they are known: a year, a month or a day.
+Years waited are counted from the **original run**: the first full commercial English-language production, not earlier tryouts or non-English premieres. Years waited are whole years. Dates are shown only as precisely as they are known: a year, a month or a day.
 
 ## Sources
 

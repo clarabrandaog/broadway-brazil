@@ -4,7 +4,6 @@
 
 import { loadCopy, applyCopy } from "./copy/apply.js";
 import { loadData } from "./data/load.js";
-import { renderLegends } from "./components/legend.js";
 import { initCover } from "./sections/cover.js";
 import { initStory } from "./sections/story/index.js";
 import { initExplorer, showLoadError } from "./sections/explorer/index.js";
@@ -19,7 +18,6 @@ async function init() {
   } catch {
     copy = null;
   }
-  renderLegends();
   initCover();
 
   let data;

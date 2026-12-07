@@ -56,7 +56,7 @@ export function topThumbs(shows, geo, { lit, maxH, minH }) {
     if (h < minH) continue;
     const w = h * RATIO;
     const y = TOP + h / 2;
-    placed.push({ d, x, y, w, h, ax, ay, box: { x, y: y - NOTE_ROOM / 2, w, h: h + NOTE_ROOM }, moved: ay - (y + h / 2) > CLEAR + 2 });
+    placed.push({ d, x, y, w, h, ax, ay, box: { x, y: y - NOTE_ROOM / 2, w, h: h + NOTE_ROOM }, moved: true }); // always tied to its arc by a line, however close
   }
   return placed;
 }

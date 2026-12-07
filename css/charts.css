@@ -1,6 +1,6 @@
-/* Chart-specific styles: Two shores, Who brings them, and the story chart. */
+/* Chart-specific styles: The shows (charts/shores.js) and the story chart. */
 
-/* Two shores (charts/shores.js) */
+/* The shows (charts/shores.js) */
 .shore { stroke: var(--rule-strong); stroke-width: 1; }
 .shore-label { font: 600 12px var(--sans); letter-spacing: 0.06em; text-transform: uppercase; fill: var(--ink-2); }
 
@@ -26,13 +26,6 @@
 .crossings.has-focus .crossing.is-off:not(.is-focus) { opacity: 0.04; }
 .crossing.is-focus .crossing-line { stroke-width: 2.75; stroke-opacity: 1; }
 .crossings.has-focus ~ .annotations { opacity: 0.25; }
-
-/* Who brings them (charts/producers.js) */
-.row-rule { stroke: var(--rule); }
-.row-label { font: 14px var(--sans); fill: var(--ink); }
-.row-count { fill: var(--ink-2); font-variant-numeric: tabular-nums; }
-.row.is-special .row-name { font-style: italic; fill: var(--ink-2); }
-.row-median { stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
 
 /* Story chart (charts/story-chart/): one dot per show, carried through every step */
 .g-dot .mark { stroke: var(--surface); stroke-width: 1; }
@@ -66,6 +59,7 @@
 .g-arcs.has-focus .g-show-arc:not(.is-focus) .g-show-arc-line { stroke-opacity: 0.08; }
 .g-arcs.has-focus .g-show-arc:not(.is-focus) .g-show-arc-origin { opacity: 0.15; }
 .g-show-arc.is-focus .g-show-arc-line { stroke-width: 2.75; stroke-opacity: 1; }
+.g-show-arc.is-noted .g-show-arc-line { stroke-width: 2.25; stroke-opacity: 1; }
 .g-show-arc.is-focus .g-show-arc-origin { stroke: var(--ink); stroke-width: 1.5; }
 /* A show announced for Brazil and still waiting: dashed, in the ghost colour, up to today. */
 .g-show-arc.is-waiting .g-show-arc-line { stroke: var(--ghost); stroke-dasharray: 3 3; stroke-opacity: 0.9; }

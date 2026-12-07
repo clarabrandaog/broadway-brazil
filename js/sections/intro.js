@@ -2,8 +2,10 @@
 // pictures in the corners and the intro text in the middle. Everything
 // follows the scroll; text only ever moves up and down.
 //
-// Scroll progress `p` runs from 0 to END through the section:
-//   0 to 1      paragraph 1, and the four Brazil pictures come up one by one
+// It opens on its own once the cover is gone: paragraph 1 and the four Brazil
+// pictures come in together, then a hint to scroll. After that everything
+// follows the scroll. Progress `p` runs from 0 to END through the section:
+//   0 to 1      paragraph 1 and the Brazil pictures; the scroll hint goes at HINT_GONE
 //   1           the Brazil pictures swipe off; paragraph 1 rises away
 //   1.3 to 1.6  paragraph 2 rises into place
 //   1.7 to 2.2  the theatre pictures come up: top left, top right, bottom left, bottom right
@@ -16,8 +18,9 @@ import { prefersReducedMotion, onScrollFrame } from "../lib/motion.js";
 import { span, easeOutCubic as ease } from "../lib/math.js";
 
 const END = 3.2;
+const HINT_GONE = 0.04; // the scroll hint leaves as soon as the reader scrolls
 const T = {
-  brazilIn: 0.08, brazilGone: 1,
+  brazilGone: 1,
   theatreIn: 1.7, theatreGone: 2.9,
   picStagger: 0.17, // between one picture and the next
   para1Out: [1, 1.3],
@@ -58,7 +61,7 @@ function splitParagraphs(html) {
   return [paras.slice(0, 1), paras.slice(1, 2), paras.slice(2)];
 }
 
-function renderStage(section, html) {
+function renderStage(section, html, hint) {
   const [first, second, rest] = splitParagraphs(html);
   section.innerHTML = `
     <div class="intro-stage">
@@ -74,19 +77,26 @@ function renderStage(section, html) {
   const [s0, s1] = section.querySelectorAll(".intro-step");
   const question = s1.querySelector(".intro-question");
   first.forEach((p) => s0.append(p));
+  const hintEl = document.createElement("p");
+  hintEl.className = "intro-hint";
+  hintEl.innerHTML = `<span></span> <span class="intro-hint-arrow" aria-hidden="true">↓</span>`;
+  hintEl.firstElementChild.textContent = hint;
+  s0.append(hintEl);
   second.forEach((p) => s1.querySelector(".intro-body").append(p));
   rest.forEach((p) => question.append(p));
   return {
-    s0, s1, question,
+    s0, s1, question, hintEl,
     brazil: [...section.querySelectorAll(".intro-pic.brazil")],
     theatre: [...section.querySelectorAll(".intro-pic.theatre")],
   };
 }
 
-export function initIntro(section, html) {
-  const { s0, s1, question, brazil, theatre } = renderStage(section, html);
+export function initIntro(section, html, hint = "Scroll to read") {
+  const { s0, s1, question, hintEl, brazil, theatre } = renderStage(section, html, hint);
   section.hidden = false;
   const reduced = prefersReducedMotion();
+  // Shown once the cover has gone (at once if there is no cover).
+  let open = !document.body.classList.contains("is-covered");
 
   // Text fades and slides vertically by `y` px; with reduced motion it only
   // fades, and snaps.
@@ -105,7 +115,11 @@ export function initIntro(section, html) {
     const p = Math.min(END, Math.max(0, (-box.top / run) * END));
     const lift = window.innerHeight * 0.35;
 
-    brazil.forEach((el, i) => { el.dataset.state = picState(p, i, T.brazilIn, T.brazilGone); });
+    // The Brazil pictures come in with paragraph 1, not with the scroll;
+    // CSS staggers them.
+    brazil.forEach((el) => { el.dataset.state = !open ? "off" : p >= T.brazilGone ? "gone" : "on"; });
+    s0.classList.toggle("is-open", open);
+    hintEl.classList.toggle("is-gone", p > HINT_GONE);
     theatre.forEach((el, i) => { el.dataset.state = picState(p, i, T.theatreIn, T.theatreGone); });
 
     const out0 = ease(span(p, ...T.para1Out));
@@ -118,4 +132,9 @@ export function initIntro(section, html) {
   };
   onScrollFrame(update, { resize: true });
   update();
+  document.addEventListener("cover:done", () => {
+    open = true;
+    // A frame in the closed state first, so the pictures and text animate in.
+    requestAnimationFrame(update);
+  }, { once: true });
 }

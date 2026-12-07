@@ -1,12 +1,13 @@
-// What the reader has chosen in the explorer: filters, how the wait is
-// measured, and how rows are grouped. Controls change it; charts read it.
+// What the reader has chosen in the explorer: filters and how the wait is
+// measured. Controls change it; charts read it.
 
 export const state = {
   decade: "all",
   city: "all",
   venue: "all",
-  basis: "origin", // "origin" | "first_staged"
-  group: "producer", // rows in Who brings them: "producer" | "city"
+  // Waits count from the original run. The charts can also count from the
+  // first staging ("first_staged"), but the reader no longer has that switch.
+  basis: "origin",
 };
 
 export function matches(c) {

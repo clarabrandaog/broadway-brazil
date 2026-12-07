@@ -29,8 +29,9 @@ The words live in `copy.md`, the data in `data/*.json`, and the pictures in `ima
 | `hover.js` | Hover and pin for any chart, a nearest-point finder and a focus highlighter |
 | `tooltip.js` | The page's one tooltip: show, pin, hide |
 | `crossing-card.js` | The tooltip's content for one show |
-| `legend.js` | A colour legend built from `data-legend="broadway off-broadway west"` |
-| `toggle-group.js` | Buttons where one is pressed (tabs, "Wait from", "Group by") |
+| `legend.js` | Keys for the marks' shapes (announced, exact date, year only) |
+| `venue-key.js` | The colour key: one row per venue with its count; pointing picks out its shows |
+| `toggle-group.js` | Buttons where one is pressed (the view tabs) |
 | `select.js` | Fills a `<select>` |
 | `period-tiles.js` | The three "typical wait" tiles under the explorer chart |
 | `data-table.js` | The data as a table |
@@ -39,7 +40,7 @@ The words live in `copy.md`, the data in `data/*.json`, and the pictures in `ima
 
 ## Charts
 
-- `charts/shores.js`, `charts/lag.js` and `charts/producers.js` are the three explorer views. Each is `render(container, crossings, { basis, group })` and returns `{ focus(predicate) }`.
+- `charts/shores.js` ("The shows") and `charts/lag.js` are the two explorer views. Each is `render(container, crossings, { basis })` and returns `{ focus(predicate) }`.
 - `charts/story-chart/` is the chart behind the story:
   - `index.js` animates between scenes.
   - `geometry.js` holds the sizes and scales.
@@ -53,7 +54,7 @@ The words live in `copy.md`, the data in `data/*.json`, and the pictures in `ima
 
 - **Text:** edit `copy.md`.
 - **What the chart shows at each story step:** edit `js/sections/story/scenes.js`.
-- **The story's colour key** (under the chart, with each step's counts; pointing at a venue picks out its shows): `js/sections/story/legend.js`. The explorer keeps the plain `legend.js` component.
+- **The colour key** (under the chart, with counts; pointing at a venue picks out its shows, a click holds it): `js/components/venue-key.js`, used by the story and the explorer. The explorer adds the mark-shape keys from `legend.js`.
 - **Timing of the intro:** edit the `T` table at the top of `js/sections/intro.js`.
 - **Pictures:** add the file to `images/` and set its `src` in `js/config/images.js`.
 - **Colours:** edit `css/base.css`. Every other stylesheet uses its variables.

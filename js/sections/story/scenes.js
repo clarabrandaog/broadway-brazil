@@ -57,13 +57,14 @@ export const SCENES = {
         notes: [{ id: "yank", text: "Yank!, 2018", dx: 0, dy: -6, anchor: "middle" }] },
   12: { layout: "cities", show: opened },
   // The close, in three beats as the card scrolls: the shows announced and
-  // still waiting (`waiting`: dashed arcs up to today), every crossing at
-  // once, then only the first crossing and the author's first show.
+  // still waiting (`waiting`: dashed arcs up to today) beside the first
+  // crossing, every crossing at once, then only the first crossing and the
+  // author's first show.
   13: { layout: "arcs", show: opened,
         phases: [
-          { at: 0, lit: () => false, waiting: true,
+          { at: 0, lit: is("my-fair-lady"), waiting: true,
             notes: [
-              { id: "waiting:anything-goes", text: "Anything Goes: 92 years", dx: 0, dy: -6, anchor: "middle", playbill: false },
+              { id: "my-fair-lady", text: "My Fair Lady, 1962", dx: 0, dy: -6, anchor: "middle", playbill: false },
               { id: "waiting:devil-wears-prada", text: "The Devil Wears Prada", dx: 4, dy: -8, anchor: "end", playbill: false },
             ] },
           { at: 0.35 },
@@ -78,5 +79,6 @@ export const SCENES = {
 // For a step with no scene of its own.
 export const FALLBACK = { layout: "pile", show: opened };
 
-// Before the first step: the chart is empty, so the first scene can pop in.
-export const BEFORE = { layout: "one", show: is("my-fair-lady"), bare: true };
+// Before the first step: already My Fair Lady's large playbill (step 1's first
+// moment), so the screen is never empty between the intro and the story.
+export const BEFORE = { layout: "one", show: is("my-fair-lady"), bare: true, playbill: "large" };

@@ -1,4 +1,4 @@
-// Explorer view 1: Two shores. Origin timeline on top, Brazil timeline below,
+// Explorer view 1: The shows. Origin timeline on top, Brazil timeline below,
 // one slanted line per show. A steeper line is a shorter wait.
 // renderShores(container, crossings, { basis }) -> { focus(predicate) }
 
