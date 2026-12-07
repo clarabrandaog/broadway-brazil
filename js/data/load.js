@@ -3,6 +3,7 @@
 
 import { parseDate } from "./dates.js";
 import { venueGroup } from "./crossings.js";
+import { setPlaybills } from "../config/images.js";
 
 function splitProducers(producer) {
   if (!producer) return [];
@@ -50,5 +51,20 @@ export async function loadData() {
   const crossings = shows
     .filter((show) => byShow.has(show.id))
     .map((show) => toCrossing(show, byShow.get(show.id).slice().sort((a, b) => a.production_number - b.production_number)));
+  setPlaybills(playbillsById(shows, byShow));
   return { shows, productions, crossings };
+}
+
+// Each show's and each production's playbill, from their "playbill" fields.
+// A show uses its first production's playbill, else its own; a production
+// uses its own, else its show's.
+function playbillsById(shows, byShow) {
+  const map = {};
+  for (const show of shows) {
+    const prods = byShow.get(show.id) || [];
+    const first = prods.find((p) => p.production_number === 1) || prods[0];
+    map[show.id] = first?.playbill || show.playbill || null;
+    for (const p of prods) map[p.id] = p.playbill || show.playbill || null;
+  }
+  return map;
 }

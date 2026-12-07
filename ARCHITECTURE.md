@@ -57,6 +57,7 @@ The words live in `copy.md`, the data in `data/*.json`, and the pictures in `ima
 - **The colour key** (under the chart, with counts; pointing at a venue picks out its shows, a click holds it): `js/components/venue-key.js`, used by the story and the explorer. The explorer adds the mark-shape keys from `legend.js`.
 - **Timing of the intro:** edit the `T` table at the top of `js/sections/intro.js`.
 - **Pictures:** add the file to `images/` and set its `src` in `js/config/images.js`.
+- **Playbills:** put the file in `images/playbills/` and write its name in the `playbill` field of the show (`data/shows.json`) or production (`data/productions.json`). A show uses its first production's playbill, else its own; a later production uses its own, else the show's.
 - **Colours:** edit `css/base.css`. Every other stylesheet uses its variables.
 
 ## Stylesheets
