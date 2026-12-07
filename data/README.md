@@ -17,7 +17,7 @@ Anglophone musicals (Broadway, Off-Broadway, West End, Australia) and their Braz
 | broadway_year | Broadway opening year, null if it never played Broadway |
 | notes | earlier non-English premieres, tryouts, other context |
 
-**productions.json** (203 records), one per Brazilian production
+**productions.json** (211 records), one per Brazilian production
 
 | field | meaning |
 |---|---|
@@ -41,6 +41,8 @@ Anglophone musicals (Broadway, Off-Broadway, West End, Australia) and their Braz
 ## Sources
 
 - 1962 to 2016: the Cardoso/Barea list on A Broadway é Aqui, and Cardoso, Fernandes & Cardoso Filho, *Música Hodie*, 2016.
+- 1960s Rio de Janeiro: the PEHL/UFRJ *Estrelas e Malditos* archive of theatre productions, which indexes press coverage in the Hemeroteca Digital. It added How to Succeed (1964) and The Fantasticks (1965), and corrected My Fair Lady (1962) and Hello, Dolly! (1966). The archive's Brazilian musicals are outside this database's scope.
+- MCDb (Musical Cast Database, mcdb.musicalcast.com.br), a collaborative catalog of Brazilian musicals with theatres, credits and casts. Treated as the most reliable source: where it disagrees with the Cardoso list on a year, theatre or credit, MCDb wins. It supplied the premiere theatre and city for over 100 productions, added Promises, Promises (1970), Fiddler on the Roof (1971), Pippin (1974), Hair (1978), Naked Boys Singing! (2003) and Aí Vem o Dilúvio (2000), and moved Jesus Christ Superstar to March 1972 in São Paulo. Overrides live in data_mcdb.py in the build.
 - 2016 to 2026: A Broadway é Aqui news and yearly agendas, and BroadwayWorld Brazil.
 - Every production links to at least one source.
 
@@ -48,7 +50,6 @@ Anglophone musicals (Broadway, Off-Broadway, West End, Australia) and their Braz
 
 - **Origin years:** checked on 6 Dec 2026 against Wikipedia's production lists, with IBDB for the 2026 Broadway transfers. Not yet confirmed: Chaplin, The Cher Show and Elvis: A Musical Revolution (no usable Wikipedia page) and Les Misérables (no list).
 - **Announcements that may be stale:** Anastasia, Big Fish, Some Like It Hot, Carousel, King Kong, I Love You Because.
-- **West Side Story 2008:** the Cardoso row is garbled.
 - **Sunset Boulevard 2019:** may not be the first Brazilian production.
 - **La Cage aux Folles 2026:** the opening date is unconfirmed.
 - **1962 to 2016 coverage:** the paper's totals add up to 89 Broadway/West End entries. The blog table has 94.

@@ -1,0 +1,16 @@
+/* Explorer: tabs, filters, chart and table (sections/explorer/) */
+
+.explore { padding-top: 64px; border-top: 1px solid var(--rule); }
+.section-title { font: 600 clamp(30px, 5vw, 44px)/1.1 var(--serif); margin: 0 0 12px; }
+.explore-intro p { max-width: var(--measure); margin: 0; font-size: 17px; }
+
+.view-intro { margin-top: 18px; }
+.view-intro p { max-width: var(--measure); margin: 0; color: var(--ink); }
+
+.view-intro .caveat { margin-top: 10px; font-size: 14px; }
+.view-intro .caveat p { color: var(--ink-2); }
+
+.chart-figure { margin: 0; }
+.chart { width: 100%; min-height: 360px; position: relative; }
+.chart svg { display: block; overflow: visible; touch-action: manipulation; }
+.count { font-size: 13px; color: var(--ink-2); margin-top: 6px; }

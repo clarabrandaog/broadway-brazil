@@ -1,0 +1,56 @@
+/* Chart-specific styles: Two shores, Who brings them, and the story chart. */
+
+/* Two shores (charts/shores.js) */
+.shore { stroke: var(--rule-strong); stroke-width: 1; }
+.shore-label { font: 600 12px var(--sans); letter-spacing: 0.06em; text-transform: uppercase; fill: var(--ink-2); }
+
+.crossing { transition: opacity 0.45s; }
+.crossing-line { stroke-width: 1.25; stroke-linecap: round; stroke-opacity: 0.7; transition: stroke-opacity 0.15s; }
+.venue-broadway .crossing-line { stroke: var(--broadway); }
+.venue-off-broadway .crossing-line { stroke: var(--off-broadway); }
+.venue-west .crossing-line { stroke: var(--west); }
+.status-announced .crossing-line { stroke: var(--ghost); stroke-dasharray: 3 3; stroke-opacity: 0.8; }
+
+.landing { stroke: var(--surface); stroke-width: 1.5; }
+.venue-broadway .landing { fill: var(--broadway); }
+.venue-off-broadway .landing { fill: var(--off-broadway); }
+.venue-west .landing { fill: var(--west); }
+.landing.year { fill: var(--surface) !important; stroke-width: 1.25; }
+.venue-broadway .landing.year { stroke: var(--broadway); }
+.venue-off-broadway .landing.year { stroke: var(--off-broadway); }
+.venue-west .landing.year { stroke: var(--west); }
+.landing.ghost { fill: var(--surface) !important; stroke: var(--ghost); stroke-width: 1.25; }
+
+.crossing.is-off { opacity: 0.07; }
+.crossings.has-focus .crossing:not(.is-focus) { opacity: 0.18; }
+.crossings.has-focus .crossing.is-off:not(.is-focus) { opacity: 0.04; }
+.crossing.is-focus .crossing-line { stroke-width: 2.75; stroke-opacity: 1; }
+.crossings.has-focus ~ .annotations { opacity: 0.25; }
+
+/* Who brings them (charts/producers.js) */
+.row-rule { stroke: var(--rule); }
+.row-label { font: 14px var(--sans); fill: var(--ink); }
+.row-count { fill: var(--ink-2); font-variant-numeric: tabular-nums; }
+.row.is-special .row-name { font-style: italic; fill: var(--ink-2); }
+.row-median { stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
+
+/* Story chart (charts/story-chart/): one dot per show, carried through every step */
+.g-dot .mark { stroke: var(--surface); stroke-width: 1; }
+.g-dot.is-ring .mark { stroke: var(--ink); stroke-width: 2; }
+.g-dot.is-focus .mark { stroke: var(--ink); stroke-width: 2.5; }
+.g-arc { fill: none; stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.g-origin { fill: var(--surface); stroke: var(--ink-2); stroke-width: 1.5; }
+.g-arc-label { font: 600 22px var(--serif); fill: var(--ink); text-anchor: middle; }
+.g-place { font: 13px var(--sans); fill: var(--ink-2); }
+.g-count-n { font: 600 56px/1 var(--serif); fill: var(--ink); font-variant-numeric: tabular-nums; }
+.g-count-unit { font: 20px var(--serif); fill: var(--ink-2); }
+.g-city { font: 14px var(--sans); fill: var(--ink); }
+.g-city-n { font-weight: 700; font-variant-numeric: tabular-nums; }
+@media (max-width: 599px) {
+  .g-count-n { font-size: 40px; }
+  .g-count-unit { font-size: 16px; }
+  .g-arc-label { font-size: 18px; }
+}
+
+.g-playbill-card { fill: var(--surface-2); stroke: var(--rule-strong); stroke-width: 1; }
+.g-playbill-label { font: 13px var(--sans); letter-spacing: 0.06em; text-transform: uppercase; fill: var(--ink-3); text-anchor: middle; }

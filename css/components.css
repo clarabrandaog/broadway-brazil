@@ -1,80 +1,9 @@
-:root {
-  color-scheme: light;
-  --surface: #fbfaf7;
-  --surface-2: #f2f0ea;
-  --ink: #1b1a17;
-  --ink-2: #5d5a53;
-  --ink-3: #8a867d;
-  --rule: #dcd8ce;
-  --rule-strong: #b9b4a8;
-  --broadway: #257de0;
-  --off-broadway: #f47230;
-  --west: #00b894;
-  --ghost: #9a958a;
-  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
-  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  --measure: 64ch;
-}
+/* Components: pieces used in more than one place.
+   Controls (tabs, selects, segmented buttons), legend, chart parts (axes,
+   rules, show marks, medians, notes, hover layer), tooltip, period tiles and
+   the data table. Each block names its file in js/components/. */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --surface: #191919;
-    --surface-2: #232321;
-    --ink: #efede8;
-    --ink-2: #b0aca3;
-    --ink-3: #8a867d;
-    --rule: #34332f;
-    --rule-strong: #55534d;
-    --broadway: #338ced;
-    --off-broadway: #e76624;
-    --west: #00a888;
-    --ghost: #7d796f;
-  }
-}
-
-* { box-sizing: border-box; }
-
-html { -webkit-text-size-adjust: 100%; }
-
-body {
-  margin: 0;
-  background: var(--surface);
-  color: var(--ink);
-  font: 16px/1.55 var(--sans);
-}
-
-a { color: inherit; text-decoration-color: var(--rule-strong); text-underline-offset: 2px; }
-a:hover { text-decoration-color: currentColor; }
-
-.masthead, main, .colophon {
-  max-width: 1160px;
-  margin: 0 auto;
-  padding: 0 clamp(16px, 4vw, 40px);
-}
-
-/* Masthead */
-.masthead { padding-top: clamp(32px, 7vw, 72px); padding-bottom: 8px; }
-.kicker {
-  margin: 0 0 8px;
-  font-size: 13px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink-2);
-}
-h1 {
-  margin: 0;
-  font: 600 clamp(40px, 8vw, 76px)/1 var(--serif);
-  letter-spacing: -0.015em;
-}
-.dek {
-  max-width: var(--measure);
-  margin: 18px 0 8px;
-  font: clamp(18px, 2.2vw, 21px)/1.45 var(--serif);
-}
-.byline { margin: 0; font-size: 14px; color: var(--ink-2); }
-
-/* View tabs */
+/* View tabs (components/toggle-group.js) */
 .views {
   display: flex;
   gap: 4px;
@@ -96,15 +25,8 @@ h1 {
 }
 .view-tab[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
 .view-tab:disabled { color: var(--ink-3); cursor: default; }
-.view-tab:focus-visible, button:focus-visible, select:focus-visible, summary:focus-visible {
-  outline: 2px solid var(--broadway);
-  outline-offset: 2px;
-}
 
-.view-intro h2 { font: 600 26px/1.2 var(--serif); margin: 24px 0 8px; }
-.view-intro p { max-width: var(--measure); margin: 0; color: var(--ink); }
-
-/* Filters: one row above the chart */
+/* Filters, segmented buttons and selects (components/toggle-group.js, components/select.js) */
 .filters {
   display: flex;
   flex-wrap: wrap;
@@ -150,7 +72,7 @@ h1 {
 .basis button[aria-pressed="true"], .segmented button[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
 .reset { border-radius: 6px; margin-left: auto; color: var(--ink-2); }
 
-/* Legend */
+/* Legend (components/legend.js) */
 .legend {
   display: flex;
   flex-wrap: wrap;
@@ -168,64 +90,29 @@ h1 {
 .key-line.ghost { stroke: var(--ghost); stroke-dasharray: 3 3; }
 .key-exact { fill: var(--ink-2); }
 .key-year { fill: var(--surface); stroke: var(--ink-2); stroke-width: 1.25; }
+.key-ghost { fill: var(--surface); stroke: var(--ghost); stroke-width: 1.25; stroke-dasharray: 2 1.5; }
 
-/* Chart */
-.chart-figure { margin: 0; }
-.chart { width: 100%; min-height: 360px; position: relative; }
-.chart svg { display: block; overflow: visible; touch-action: manipulation; }
-.count { font-size: 13px; color: var(--ink-2); margin-top: 6px; }
-
-.shore { stroke: var(--rule-strong); stroke-width: 1; }
-.shore-label { font: 600 12px var(--sans); letter-spacing: 0.06em; text-transform: uppercase; fill: var(--ink-2); }
+/* Axes, ticks and year rules (components/value-axis.js, components/year-rules.js) */
 .tick { stroke: var(--rule-strong); }
 .tick-label { font: 12px var(--sans); fill: var(--ink-2); text-anchor: middle; font-variant-numeric: tabular-nums; }
 .tick-label.is-key { font-weight: 700; fill: var(--ink); }
 .period-rule { stroke: var(--ink-3); stroke-width: 1; }
-
-.crossing-line { stroke-width: 1.25; stroke-linecap: round; stroke-opacity: 0.7; transition: stroke-opacity 0.15s; }
-.venue-broadway .crossing-line { stroke: var(--broadway); }
-.venue-off-broadway .crossing-line { stroke: var(--off-broadway); }
-.venue-west .crossing-line { stroke: var(--west); }
-.status-announced .crossing-line { stroke: var(--ghost); stroke-dasharray: 3 3; stroke-opacity: 0.8; }
-
-.landing { stroke: var(--surface); stroke-width: 1.5; }
-.venue-broadway .landing { fill: var(--broadway); }
-.venue-off-broadway .landing { fill: var(--off-broadway); }
-.venue-west .landing { fill: var(--west); }
-.landing.year { fill: var(--surface) !important; stroke-width: 1.25; }
-.venue-broadway .landing.year { stroke: var(--broadway); }
-.venue-off-broadway .landing.year { stroke: var(--off-broadway); }
-.venue-west .landing.year { stroke: var(--west); }
-.landing.ghost { fill: var(--surface) !important; stroke: var(--ghost); stroke-width: 1.25; }
-
-.crossing.is-off { opacity: 0.07; }
-.crossings.has-focus .crossing:not(.is-focus) { opacity: 0.18; }
-.crossings.has-focus .crossing.is-off:not(.is-focus) { opacity: 0.04; }
-.crossing.is-focus .crossing-line { stroke-width: 2.75; stroke-opacity: 1; }
-
-.note { font: italic 13px var(--serif); fill: var(--ink); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
-.note-dot { fill: var(--ink); stroke: var(--surface); stroke-width: 2; }
-.crossings.has-focus ~ .annotations { opacity: 0.25; }
-
-.hit { fill: transparent; cursor: crosshair; }
-
-.key-ghost { fill: var(--surface); stroke: var(--ghost); stroke-width: 1.25; stroke-dasharray: 2 1.5; }
-.view-intro .caveat { margin-top: 10px; font-size: 14px; color: var(--ink-2); }
-
-/* The lag */
 .gridline { stroke: var(--rule); stroke-width: 1; }
 .baseline { stroke: var(--rule-strong); stroke-width: 1; }
 .tick-label.y { text-anchor: end; }
 .axis-title { font: 600 12px var(--sans); letter-spacing: 0.06em; text-transform: uppercase; fill: var(--ink-2); }
 .axis-note { font: 12px var(--sans); fill: var(--ink-3); }
-.iqr { fill: var(--ink); fill-opacity: 0.05; }
-.median { stroke: var(--ink-2); stroke-width: 2; stroke-linecap: round; }
-.median-label { font: 600 18px var(--serif); fill: var(--ink); text-anchor: middle; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
-.median-kicker { font: 11px var(--sans); letter-spacing: 0.04em; text-transform: uppercase; fill: var(--ink-2); text-anchor: middle; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
 .column-rule { stroke: var(--rule); }
 .column-label { font: 12px var(--sans); fill: var(--ink-2); text-anchor: middle; }
 .column-label.sub { fill: var(--ink-3); }
 
+/* Period medians: band and line (components/median-bands.js) */
+.iqr { fill: var(--ink); fill-opacity: 0.05; }
+.median { stroke: var(--ink-2); stroke-width: 2; stroke-linecap: round; }
+.median-label { font: 600 18px var(--serif); fill: var(--ink); text-anchor: middle; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.median-kicker { font: 11px var(--sans); letter-spacing: 0.04em; text-transform: uppercase; fill: var(--ink-2); text-anchor: middle; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
+
+/* Show marks: dot, year capsule, ghost ring (components/show-mark.js) */
 .mark { stroke: var(--surface); stroke-width: 1.5; }
 .venue-broadway .mark { fill: var(--broadway); }
 .venue-off-broadway .mark { fill: var(--off-broadway); }
@@ -235,6 +122,7 @@ h1 {
 .venue-off-broadway .mark.year { stroke: var(--off-broadway); }
 .venue-west .mark.year { stroke: var(--west); }
 .mark.ghost { fill: var(--surface) !important; stroke: var(--ghost); stroke-dasharray: 2.5 1.5; }
+.dot { transition: opacity 0.45s; }
 .dot.is-off { opacity: 0.08; }
 .dots.has-focus .dot:not(.is-focus) { opacity: 0.25; }
 .dots.has-focus .dot.is-off:not(.is-focus) { opacity: 0.05; }
@@ -242,14 +130,12 @@ h1 {
 .dot.is-focus .mark.exact { stroke: var(--ink); }
 .dots.has-focus ~ .annotations { opacity: 0.25; }
 
-/* Who brings them */
-.row-rule { stroke: var(--rule); }
-.row-label { font: 14px var(--sans); fill: var(--ink); }
-.row-count { fill: var(--ink-2); font-variant-numeric: tabular-nums; }
-.row.is-special .row-name { font-style: italic; fill: var(--ink-2); }
-.row-median { stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
+/* Annotations and the hover layer (components/hover.js) */
+.note { font: italic 13px var(--serif); fill: var(--ink); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.note-dot { fill: var(--ink); stroke: var(--surface); stroke-width: 2; }
+.hit { fill: transparent; cursor: crosshair; }
 
-/* Period medians */
+/* Period tiles (components/period-tiles.js) */
 .periods {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -265,7 +151,7 @@ h1 {
 .period-value span { font: 15px var(--sans); color: var(--ink-2); }
 .period-n { font-size: 12px; color: var(--ink-3); }
 
-/* Table view */
+/* Data table (components/data-table.js) */
 .table-view { margin: 16px 0 48px; font-size: 14px; }
 .table-view summary { cursor: pointer; color: var(--ink-2); padding: 6px 0; }
 .table-wrap { overflow-x: auto; max-height: 420px; overflow-y: auto; border: 1px solid var(--rule); border-radius: 6px; margin-top: 8px; }
@@ -274,7 +160,7 @@ th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--rul
 th { position: sticky; top: 0; background: var(--surface-2); font-weight: 600; font-size: 13px; }
 td:last-child, th:last-child { text-align: right; font-variant-numeric: tabular-nums; }
 
-/* Tooltip */
+/* Tooltip (components/tooltip.js, components/crossing-card.js) */
 .tooltip {
   position: fixed;
   z-index: 10;
@@ -315,22 +201,7 @@ td:last-child, th:last-child { text-align: right; font-variant-numeric: tabular-
 .tt-hint { margin-top: 6px !important; font-size: 11px; color: var(--ink-3); }
 .is-pinned .tt-hint { display: none; }
 
-/* Footer */
-.colophon {
-  padding-top: 28px;
-  padding-bottom: 56px;
-  border-top: 1px solid var(--rule);
-  font-size: 14px;
-  color: var(--ink-2);
-}
-.colophon h2 { font: 600 20px var(--serif); color: var(--ink); margin: 0 0 8px; }
-.colophon h3 { font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; margin: 20px 0 6px; color: var(--ink); }
-.colophon p, .colophon ul { max-width: var(--measure); }
-.colophon ul { padding-left: 18px; margin: 0; }
-.colophon .small { font-size: 12px; margin-top: 24px; }
-
-.error { padding: 24px; border: 1px solid var(--rule-strong); border-radius: 8px; }
-
+/* Small screens */
 @media (max-width: 640px) {
   .filters label { flex: 1 1 140px; }
   .filters select { width: 100%; }
@@ -339,8 +210,4 @@ td:last-child, th:last-child { text-align: right; font-variant-numeric: tabular-
   .periods { grid-template-columns: 1fr; }
   .period, .period + .period { padding: 10px 0; border-left: 0; border-bottom: 1px solid var(--rule); }
   .period-value { font-size: 28px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; }
 }

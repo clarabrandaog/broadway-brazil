@@ -1,0 +1,85 @@
+/* Cover: title over scattered playbills; Start opens the story (sections/cover.js) */
+
+.cover {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+.cover[hidden] { display: none; }
+body.is-covered { overflow: hidden; }
+.playbills { position: absolute; inset: 0; }
+.playbill {
+  --base: clamp(150px, 19vw, 300px);
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: calc(var(--base) * var(--s));
+  aspect-ratio: 2 / 3;
+  border-radius: 4px;
+  background: var(--surface-2);
+  border: 1px solid var(--rule);
+  box-shadow: 0 10px 28px rgb(0 0 0 / 0.14);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  cursor: pointer;
+  transform: translate(var(--dx, 0px), var(--dy, 0px)) rotate(calc(var(--r) + var(--rot, 0deg)));
+  transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.6s;
+}
+.playbill img { width: 100%; height: 100%; object-fit: cover; }
+.playbill-label { font: 12px var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+.cover.is-arriving .playbill { transition: none; }
+.cover.is-entering .playbill { transition-delay: calc(var(--i) * 45ms); }
+.cover.is-leaving .playbill { transition-duration: 0.8s; transition-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4); }
+
+.cover-plate {
+  position: relative;
+  z-index: 100;
+  max-width: 640px;
+  padding: clamp(24px, 4vw, 44px);
+  text-align: center;
+  transition: opacity 0.4s, transform 0.4s;
+}
+.cover-plate .dek { margin-left: auto; margin-right: auto; }
+.cover.is-leaving .cover-plate { opacity: 0; transform: scale(0.97); }
+.start {
+  margin-top: 22px;
+  padding: 12px 26px;
+  font: 600 16px var(--sans);
+  color: var(--surface);
+  background: var(--ink);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+.start:hover { transform: translateY(-1px); }
+.start:focus-visible { outline: 2px solid var(--broadway); outline-offset: 3px; }
+@media (max-width: 599px) {
+  .playbill { --base: 42vw; }
+}
+
+/* Title type */
+.kicker {
+  margin: 0 0 8px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+h1 {
+  margin: 0;
+  font: 600 clamp(40px, 8vw, 76px)/1 var(--serif);
+  letter-spacing: -0.015em;
+}
+.dek {
+  max-width: var(--measure);
+  margin: 22px 0 12px;
+  font: clamp(19px, 2.3vw, 23px)/1.5 var(--serif);
+}
+.dek p { margin: 0 0 0.8em; }
+.byline { margin: 0; font-size: 14px; color: var(--ink-2); }

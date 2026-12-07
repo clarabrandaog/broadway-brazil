@@ -1,0 +1,59 @@
+/* Story: sticky chart with text cards scrolling past (sections/story/) */
+
+.story {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(260px, 34%) 1fr;
+  grid-template-areas: "steps graphic";
+  gap: 0 clamp(24px, 4vw, 56px);
+}
+.story-graphic {
+  grid-area: graphic;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: opacity 0.5s;
+}
+.story-graphic.is-faded { opacity: 0.15; }
+.story-legend { transition: opacity 0.4s; }
+.story-graphic.no-legend .story-legend { opacity: 0; }
+.story-chart { width: 100%; transition: opacity 0.25s; }
+.story-chart svg { max-height: calc(100svh - 80px); width: auto; max-width: 100%; height: auto; margin: 0 auto; }
+.story-steps { grid-area: steps; padding: 52vh 0 50vh; }
+.step { min-height: 85vh; display: flex; align-items: center; }
+.step:last-child { min-height: 60vh; }
+/* A step whose chart changes partway: taller, with its card held in view. */
+/* Its card starts below the screen, so the chart's first moment comes before the text. */
+.step.has-phases { min-height: 220vh; align-items: flex-start; padding-top: 50vh; }
+.step.has-phases .step-card { position: sticky; top: 38vh; }
+.step-card {
+  font: 19px/1.55 var(--serif);
+  color: var(--ink-2);
+  transition: color 0.3s;
+}
+.step.is-active .step-card { color: var(--ink); }
+.step-card p { margin: 0 0 0.8em; }
+.step-card p:last-child { margin-bottom: 0; }
+.step-card ul { padding-left: 1.2em; margin: 0 0 0.8em; }
+
+@media (max-width: 899px) {
+  .story { grid-template-columns: 1fr; grid-template-areas: "all"; }
+  .story-graphic { grid-area: all; padding: 12px 0; }
+  .story-steps { grid-area: all; position: relative; z-index: 2; padding: 70vh 0 40vh; pointer-events: none; }
+  .step { min-height: 90vh; align-items: flex-end; padding-bottom: 8vh; }
+  .step-card {
+    pointer-events: auto;
+    padding: 16px 18px;
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    box-shadow: 0 4px 18px rgb(0 0 0 / 0.08);
+    font-size: 17px;
+    color: var(--ink);
+  }
+  .story-chart svg { max-height: calc(100svh - 100px); }
+}

@@ -1,0 +1,16 @@
+/* Footer: about the data and sources */
+
+.colophon {
+  padding-top: 28px;
+  padding-bottom: 56px;
+  border-top: 1px solid var(--rule);
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.colophon { margin-top: 24px; }
+.colophon h2 { font: 600 20px var(--serif); color: var(--ink); margin: 0 0 8px; }
+.colophon h3 { font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; margin: 20px 0 6px; color: var(--ink); }
+.colophon p, .colophon ul { max-width: var(--measure); }
+.colophon div > p { margin: 0 0 1em; }
+.colophon ul { padding-left: 18px; margin: 0; }
+.colophon .small { font-size: 12px; margin-top: 24px; }

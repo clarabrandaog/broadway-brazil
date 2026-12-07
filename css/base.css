@@ -1,0 +1,69 @@
+/* Base: colour tokens (light and dark), type, page layout, and global rules.
+   Every other stylesheet uses these variables; change a colour here only. */
+
+:root {
+  color-scheme: light;
+  --surface: #fbfaf7;
+  --surface-2: #f2f0ea;
+  --ink: #1b1a17;
+  --ink-2: #5d5a53;
+  --ink-3: #8a867d;
+  --rule: #dcd8ce;
+  --rule-strong: #b9b4a8;
+  --broadway: #257de0;
+  --off-broadway: #f47230;
+  --west: #00b894;
+  --ghost: #9a958a;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --measure: 64ch;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --surface: #191919;
+    --surface-2: #232321;
+    --ink: #efede8;
+    --ink-2: #b0aca3;
+    --ink-3: #8a867d;
+    --rule: #34332f;
+    --rule-strong: #55534d;
+    --broadway: #338ced;
+    --off-broadway: #e76624;
+    --west: #00a888;
+    --ghost: #7d796f;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font: 16px/1.55 var(--sans);
+}
+
+a { color: inherit; text-decoration-color: var(--rule-strong); text-underline-offset: 2px; }
+a:hover { text-decoration-color: currentColor; }
+
+main, .colophon, .story {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 40px);
+}
+
+/* Keyboard focus, for every control */
+button:focus-visible, select:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--broadway);
+  outline-offset: 2px;
+}
+
+.error { padding: 24px; border: 1px solid var(--rule-strong); border-radius: 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
