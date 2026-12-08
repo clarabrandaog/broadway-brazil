@@ -5,11 +5,6 @@ import { parseDate } from "./dates.js";
 import { venueGroup } from "./crossings.js";
 import { setPlaybills } from "../config/images.js";
 
-function splitProducers(producer) {
-  if (!producer) return [];
-  return producer.split(" / ").map((s) => s.trim()).filter(Boolean);
-}
-
 function toCrossing(show, prods) {
   const first = prods.find((p) => p.production_number === 1) || prods[0];
   const opened = parseDate(first.opened, first.opened_precision);
@@ -18,14 +13,12 @@ function toCrossing(show, prods) {
   return {
     id: show.id,
     show,
-    production: first,
     later: prods.filter((p) => p !== first),
     title: show.title,
     titlePt: first.title_pt,
     venue: show.origin_venue,
     venueGroup: venueGroup(show.origin_venue),
     originYear: show.origin_year,
-    firstStagedYear: show.first_staged_year,
     opened,
     announced,
     landing,
@@ -34,9 +27,6 @@ function toCrossing(show, prods) {
     city: first.city || "Unknown",
     theatre: first.theatre,
     producer: first.producer,
-    producers: splitProducers(first.producer),
-    translator: first.translator,
-    notes: first.notes,
     sources: first.sources || [],
   };
 }

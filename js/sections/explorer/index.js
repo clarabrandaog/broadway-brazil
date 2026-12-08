@@ -31,7 +31,7 @@ const el = {
 // Points the chart at one venue: CSS fades the others (explorer.css).
 const focusVenue = (key) => el.chart().querySelector("svg")?.setAttribute("data-venue-focus", key || "");
 
-export function viewFromHash() {
+function viewFromHash() {
   const v = location.hash.slice(1);
   return VIEWS[v] ? v : "shores";
 }
@@ -56,11 +56,11 @@ export function initExplorer(crossings) {
     hideTooltip();
     const visible = crossings.filter(matches);
     el.count().textContent = countText(visible, crossings.length);
-    VIEWS[current](el.chart(), crossings, { basis: state.basis }).focus(matches);
+    VIEWS[current](el.chart(), crossings).focus(matches);
     legend.update(Object.fromEntries(d3.rollup(visible, (v) => v.length, venueKey)));
     focusVenue(legend.focused());
-    renderPeriodTiles(el.periods(), visible, state.basis);
-    renderDataTable(el.table(), visible, state.basis);
+    renderPeriodTiles(el.periods(), visible);
+    renderDataTable(el.table(), visible);
   };
 
   // Tabs show one view and its explanation.

@@ -1,7 +1,7 @@
 // Explorer view 2: The lag. Brazilian opening year against years waited,
 // with the typical (median) wait in each period, and a column at the right
 // for shows still waiting.
-// renderLag(container, crossings, { basis }) -> { focus(predicate) }
+// renderLag(container, crossings) -> { focus(predicate) }
 
 import { lagOf, waitSoFar, valuesByPeriod } from "../data/crossings.js";
 import { dodge } from "../lib/layout.js";
@@ -18,7 +18,7 @@ const NOTES = [
   { id: "les-miserables", text: "Les Misérables, 2001", dx: -8, dy: -8, anchor: "end" },
 ];
 
-export function renderLag(container, crossings, { basis = "origin" } = {}) {
+export function renderLag(container, crossings) {
   const width = container.clientWidth;
   const narrow = width < 600;
   const band = narrow ? NARROW_BAND : LABEL_BAND; // the typical-wait labels, above the plot
@@ -31,7 +31,7 @@ export function renderLag(container, crossings, { basis = "origin" } = {}) {
   const ghosts = crossings.filter((c) => c.status === "announced");
 
   const x = d3.scaleLinear().domain([1960, 2027.5]).range([m.left, width - m.right]);
-  const yMax = d3.max([...opened.map((c) => lagOf(c, basis)), ...ghosts.map((c) => waitSoFar(c, basis))]);
+  const yMax = d3.max([...opened.map(lagOf), ...ghosts.map(waitSoFar)]);
   const y = d3.scaleLinear().domain([0, Math.ceil(yMax / 10) * 10]).range([base, m.top]);
 
   const svg = svgFrame(container, {
@@ -42,7 +42,7 @@ export function renderLag(container, crossings, { basis = "origin" } = {}) {
   // Years waited up the side; opening years along the bottom.
   drawValueAxis(svg.append("g").attr("class", "grid"), {
     y, ticks: y.ticks(narrow ? 5 : 10), x1: m.left, x2: width - 8, labelX: m.left - 8, zeroLine: true,
-    title: basis === "first_staged" ? "Years waited since first staging" : "Years waited since the original run",
+    title: "Years waited since the original run",
     titleY: m.top - band - 14,
   });
   drawYearLabels(svg.append("g"), {
@@ -66,8 +66,8 @@ export function renderLag(container, crossings, { basis = "origin" } = {}) {
   svg.append("text").attr("class", "median-kicker").attr("x", gxMid).attr("y", m.top - 30).text(narrow ? "waiting" : "still waiting");
   const waitingCount = svg.append("text").attr("class", "median-label").attr("x", gxMid).attr("y", m.top - 10);
 
-  const pts = opened.map((c) => ({ c, x: x(c.opened.t), y: y(lagOf(c, basis)), on: true }));
-  const ghostPts = ghosts.map((c) => ({ c, y: y(waitSoFar(c, basis)), on: true }));
+  const pts = opened.map((c) => ({ c, x: x(c.opened.t), y: y(lagOf(c)), on: true }));
+  const ghostPts = ghosts.map((c) => ({ c, y: y(waitSoFar(c)), on: true }));
   dodge(ghostPts, gxMid, 9, 9);
   pts.push(...ghostPts);
 
@@ -97,7 +97,7 @@ export function renderLag(container, crossings, { basis = "origin" } = {}) {
     box: { x: 0, y: m.top - 10, width, height: height - m.top - m.bottom + 20 },
     find: finder.find,
     highlight: focusHighlighter(marks, g),
-    html: (d, full) => crossingCard(d.c, basis, { full, playbill: true }),
+    html: (d, full) => crossingCard(d.c, { full, playbill: true }),
   });
 
   const api = {
@@ -108,7 +108,7 @@ export function renderLag(container, crossings, { basis = "origin" } = {}) {
       finder.set(pts.filter((d) => d.on));
       const lit = pts.filter((d) => d.on && d.c.status === "opened");
       drawMedianBands(periods, {
-        groups: valuesByPeriod(lit, (d) => d.c.opened.year, (d) => lagOf(d.c, basis)),
+        groups: valuesByPeriod(lit, (d) => d.c.opened.year, (d) => lagOf(d.c)),
         x, y, top: m.top, narrow,
       });
       const waiting = pts.filter((d) => d.on && d.c.status === "announced").length;

@@ -61,7 +61,7 @@ export const INTRO_PICTURES = {
 // data/load.js): a file name in the folder below, e.g. "my-fair-lady.jpg", or a
 // path or URL with a "/" in it, used as it is. A show or production with no
 // playbill gets a placeholder with its title.
-export const SHOW_PLAYBILLS = {
+const SHOW_PLAYBILLS = {
   folder: "images/playbills/",
   byId: {},
 };

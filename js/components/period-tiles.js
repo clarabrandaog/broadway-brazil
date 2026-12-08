@@ -16,9 +16,9 @@ function tileText({ period, values }) {
   };
 }
 
-export function renderPeriodTiles(el, crossings, basis) {
+export function renderPeriodTiles(el, crossings) {
   const opened = crossings.filter((c) => c.status === "opened");
-  const tiles = valuesByPeriod(opened, (c) => c.opened.year, (c) => lagOf(c, basis)).map(tileText);
+  const tiles = valuesByPeriod(opened, (c) => c.opened.year, lagOf).map(tileText);
   d3.select(el)
     .selectAll(".period")
     .data(tiles)

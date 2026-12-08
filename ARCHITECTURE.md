@@ -40,11 +40,11 @@ The words live in `copy.md`, the data in `data/*.json`, and the pictures in `ima
 
 ## Charts
 
-- `charts/shores.js` ("The shows") and `charts/lag.js` are the two explorer views. Each is `render(container, crossings, { basis })` and returns `{ focus(predicate) }`.
+- `charts/shores.js` ("The shows") and `charts/lag.js` are the two explorer views. Each is `render(container, crossings)` and returns `{ focus(predicate) }`.
 - `charts/story-chart/` is the chart behind the story:
   - `index.js` animates between scenes.
   - `geometry.js` holds the sizes and scales.
-  - `layouts.js` places the marks for the pile, arcs, wait and cities layouts. The wait layout (dots at the height of their wait) is not used by any step at the moment; it is kept for later.
+  - `layouts.js` places the marks for the pile, arcs and cities layouts.
   - `layers.js` draws the axis, count, city labels, notes and the arcs.
   - `first-show.js` draws the arc in step 1.
   - `playbill.js` draws the large playbill: My Fair Lady's, and the one that appears when you hover over an arc.

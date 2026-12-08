@@ -5,9 +5,6 @@ export const state = {
   decade: "all",
   city: "all",
   venue: "all",
-  // Waits count from the original run. The charts can also count from the
-  // first staging ("first_staged"), but the reader no longer has that switch.
-  basis: "origin",
 };
 
 export function matches(c) {

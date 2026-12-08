@@ -45,6 +45,10 @@
   .story-graphic { grid-area: all; padding: 12px 0; }
   .story-steps { grid-area: all; position: relative; z-index: 2; padding: 70vh 0 40vh; pointer-events: none; }
   .step { min-height: 90vh; align-items: flex-end; padding-bottom: 8vh; }
+  /* A held card rests at the foot of the screen, not over the middle of the chart. */
+  .step.has-phases .step-card { top: calc(92svh - var(--card-h, 0px)); }
+  /* Long cards hold at the top instead; the chart moves down clear of them (cardOnTop in scenes.js). */
+  .step.card-on-top .step-card { top: 12px; }
   .step-card {
     pointer-events: auto;
     padding: 16px 18px;
@@ -73,4 +77,5 @@
    at the very bottom of the screen, below them, in smaller rows. */
 @media (max-width: 599px) {
   .story-legend { position: absolute; left: 0; right: 0; bottom: 6px; margin: 0; gap: 4px; }
+  .step-card { font-size: 15px; line-height: 1.5; padding: 12px 14px; }
 }

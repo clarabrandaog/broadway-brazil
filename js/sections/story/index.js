@@ -45,6 +45,20 @@ export function initStory(copy, crossings) {
 
   const stepEls = renderStepCards(stepsEl, steps, (n) => !!SCENES[n]?.phases);
   const stepEl = (n) => stepEls.find((el) => +el.dataset.step === n);
+  stepEls.forEach((el) => el.classList.toggle("card-on-top", !!SCENES[+el.dataset.step]?.cardOnTop));
+
+  // A card held at the top of the screen, where it lies over the chart (phones),
+  // covers the chart's top: how many of its px the chart should leave empty.
+  const coveredTop = (n) => {
+    const card = stepEl(n).querySelector(".step-card");
+    const svg = chartEl.querySelector("svg");
+    if (!SCENES[n]?.cardOnTop || !svg) return 0;
+    const c = card.getBoundingClientRect();
+    const r = svg.getBoundingClientRect();
+    if (c.right <= r.left || c.left >= r.right) return 0; // beside the chart
+    const bottom = parseFloat(getComputedStyle(card).top) + card.offsetHeight + 8;
+    return Math.max(0, (bottom - r.top) * (svg.viewBox.baseVal.height / r.height));
+  };
 
   const legend = renderVenueKey(graphic.querySelector(".story-legend"), { onFocus: (key) => chart?.focusVenue(key) });
 
@@ -72,7 +86,7 @@ export function initStory(copy, crossings) {
     const base = SCENES[n] || FALLBACK;
     activePhase = phaseOf(base, stepEl(n));
     const scene = activePhase === null ? base : { ...base, ...base.phases[activePhase] };
-    ensureChart().scene(scene);
+    ensureChart().scene({ ...scene, top: coveredTop(n) });
     legend.update(chart.venueCounts());
     graphic.classList.toggle("is-faded", !!scene.fade);
     // The colour legend waits until the pile starts: one show needs no key.

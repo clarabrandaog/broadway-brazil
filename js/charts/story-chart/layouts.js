@@ -23,19 +23,7 @@ export function layoutPile(shows, geo, xs = geo.x) {
   }
 }
 
-// Dots at their opening year and wait. Shows with the same year and wait sit side by side.
-export function layoutWait(shows, geo) {
-  const { x, y, narrow, r, step, colW, binW } = geo;
-  for (const g of d3.group(shows, (d) => `${d.year}|${d.lag}`).values()) {
-    g.forEach((d, i) => {
-      d.tx = x(d.year + 0.5) + (i - (g.length - 1) / 2) * Math.min(step, colW / binW);
-      d.ty = y(d.lag);
-      setCircle(d, narrow ? Math.min(r, 3.5) : Math.min(r, 4.5));
-    });
-  }
-}
-
-export const CITY_ROWS = [
+const CITY_ROWS = [
   { id: "São Paulo", label: "São Paulo" },
   { id: "Rio de Janeiro", label: "Rio de Janeiro" },
   { id: "other", label: "Other cities" },
@@ -77,7 +65,7 @@ export function layoutCities(shows, geo) {
 // width, so longer waits rise higher. The mark sits at the Brazilian end.
 // Sets d.arc = { x0, x1, y0, h } and the note anchor at the arc's top.
 // Returns the scale and year ticks for the axis.
-export const ARC_YEARS = [1930, 2027];
+const ARC_YEARS = [1930, 2027];
 const ARC_TICKS = {
   wide: [1930, 1940, 1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020, 2026],
   narrow: [1930, 1960, 2000, 2026],

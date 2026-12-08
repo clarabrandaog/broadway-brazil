@@ -2,7 +2,7 @@
 // it opened, who produced it, later productions, and the sources.
 
 import { formatDate } from "../data/dates.js";
-import { lagOf, originOf, NOW_YEAR } from "../data/crossings.js";
+import { lagOf, NOW_YEAR } from "../data/crossings.js";
 import { UI } from "../copy/ui-words.js";
 import { escapeHtml as esc } from "../lib/format.js";
 import { playbillFor } from "../config/images.js";
@@ -54,13 +54,12 @@ function sourcesLine(sources) {
 // productions and the sources.
 // playbill: true puts the show's playbill beside the titles (for the dot
 // charts, where the marks don't show it), when the show has one.
-export function crossingCard(c, basis, { full = false, playbill = false } = {}) {
+export function crossingCard(c, { full = false, playbill = false } = {}) {
   const T = UI.tooltip;
-  const lag = lagOf(c, basis);
-  const startYear = originOf(c, basis);
+  const lag = lagOf(c);
+  const startYear = c.originYear;
 
   let waitLabel = T[5];
-  if (basis === "first_staged") waitLabel = waitLabel.replace("origin", "first staging");
   if (lag === 1) waitLabel = waitLabel.replace(/^years\b/, "year");
 
   const wait = c.status === "opened"

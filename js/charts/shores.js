@@ -1,8 +1,7 @@
 // Explorer view 1: The shows. Origin timeline on top, Brazil timeline below,
 // one slanted line per show. A steeper line is a shorter wait.
-// renderShores(container, crossings, { basis }) -> { focus(predicate) }
+// renderShores(container, crossings) -> { focus(predicate) }
 
-import { originOf } from "../data/crossings.js";
 import { distToSegment } from "../lib/layout.js";
 import { svgFrame } from "../components/svg-frame.js";
 import { appendShowMark, markClass } from "../components/show-mark.js";
@@ -17,7 +16,7 @@ const NOTES = [
   { id: "les-miserables", text: "Les Misérables, 2001", f: 0.78, anchor: "end", dx: -6 },
 ];
 
-export function renderShores(container, crossings, { basis = "origin" } = {}) {
+export function renderShores(container, crossings) {
   const width = container.clientWidth;
   const narrow = width < 600;
   const height = narrow ? Math.max(380, Math.round(width * 1.05)) : Math.min(560, Math.round(width * 0.52));
@@ -25,7 +24,7 @@ export function renderShores(container, crossings, { basis = "origin" } = {}) {
   const yTop = m.top;
   const yBot = height - m.bottom;
 
-  const minYear = d3.min(crossings, (c) => originOf(c, basis));
+  const minYear = d3.min(crossings, (c) => c.originYear);
   const x = d3.scaleLinear().domain([Math.floor(minYear / 10) * 10 - 2, 2027.5]).range([m.left, width - m.right]);
 
   const svg = svgFrame(container, {
@@ -35,8 +34,7 @@ export function renderShores(container, crossings, { basis = "origin" } = {}) {
 
   // The two shores
   const shores = svg.append("g").attr("class", "shores");
-  const originLabel = basis === "first_staged" ? "Origin: first staging of any kind" : "Origin: first commercial run";
-  for (const [y, label, dy] of [[yTop, originLabel, -10], [yBot, "Brazil: first production", -8]]) {
+  for (const [y, label, dy] of [[yTop, "Origin: first commercial run", -10], [yBot, "Brazil: first production", -8]]) {
     shores.append("line").attr("class", "shore").attr("x1", m.left).attr("x2", width - m.right).attr("y1", y).attr("y2", y);
     shores.append("text").attr("class", "shore-label").attr("x", m.left).attr("y", y + dy).text(label);
   }
@@ -54,7 +52,7 @@ export function renderShores(container, crossings, { basis = "origin" } = {}) {
   // One line per show: ghosts underneath, then the shows that opened.
   const segs = crossings.map((c) => ({
     c,
-    x1: x(originOf(c, basis) + 0.5),
+    x1: x(c.originYear + 0.5),
     y1: yTop,
     x2: x(c.landing.t),
     y2: yBot,
@@ -106,7 +104,7 @@ export function renderShores(container, crossings, { basis = "origin" } = {}) {
     box: { x: 0, y: yTop - 12, width, height: yBot - yTop + 24 },
     find,
     highlight: focusHighlighter(lines, g),
-    html: (d, full) => crossingCard(d.c, basis, { full }),
+    html: (d, full) => crossingCard(d.c, { full }),
   });
 
   const api = {

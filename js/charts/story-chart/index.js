@@ -4,15 +4,13 @@
 //
 // renderStoryChart(container, crossings, { height }) -> { scene(spec) }
 // A scene spec (see sections/story/scenes.js):
-//   layout    "one" | "pile" | "arcs" | "wait" | "cities"
-//             ("wait", each show as a dot at the height of its wait, is not
-//             used by the story right now but kept for later)
+//   layout    "one" | "pile" | "arcs" | "cities"
 //   show      which shows are on the chart (a test on a crossing)
 //   lit       which of those are bright; the rest are dimmed
 //   outline   ids of shows drawn with a ring
 //   notes     labels beside named shows; on the arcs, each labelled show
 //             also gets its playbill, unless its note says playbill: false
-//   medians   write the typical wait per period ("arcs" and "wait")
+//   medians   write the typical wait per period ("arcs" only)
 //   bare      hide marks, arc and axis (the playbill can still show)
 //   playbill  "large" | "arc" (layout "one" only)
 //   years     zoom the arcs onto a range of years, e.g. [2007, 2027] ("arcs" only)
@@ -22,24 +20,23 @@
 //             as "waiting:<id>" ("arcs" only)
 //   productions  ids of later productions to draw as extra arcs, e.g.
 //             ["les-miserables-2"]; a note can name one by that id ("arcs" only)
+//   top       px to keep empty at the top of the chart, under a text card ("arcs" only)
 
 import { valuesByPeriod, venueKey, periodOf, NOW_YEAR } from "../../data/crossings.js";
 import { prefersReducedMotion } from "../../lib/motion.js";
 import { svgFrame } from "../../components/svg-frame.js";
-import { drawValueAxis } from "../../components/value-axis.js";
 import { drawYearRules } from "../../components/year-axis.js";
-import { drawMedianBands, drawMedianLabels, drawPeriodFocus } from "../../components/median-bands.js";
+import { drawMedianLabels, drawPeriodFocus } from "../../components/median-bands.js";
 import { attachHover, pointFinder, focusHighlighter } from "../../components/hover.js";
 import { crossingCard } from "../../components/crossing-card.js";
 import { storyShows, storyGeometry } from "./geometry.js";
-import { layoutPile, layoutWait, layoutCities, layoutArcs, arcSamples, setCircle } from "./layouts.js";
+import { layoutPile, layoutCities, layoutArcs, arcSamples, setCircle } from "./layouts.js";
 import { drawXAxis, drawCount, drawCityLabels, drawNotes, drawArcs } from "./layers.js";
 import { layoutFirstShow, drawArc, arcPlaybillHeight } from "./first-show.js";
 import { createPlaybill } from "./playbill.js";
 import { placeThumbs, topThumbs, topBand, drawThumbs } from "./thumbs.js";
 
 const PILE_TICKS = { wide: [1960, 1970, 1980, 1990, 2000, 2010, 2020, 2026], narrow: [1960, 1980, 2000, 2010, 2026] };
-const WAIT_TICKS = { wide: PILE_TICKS.wide, narrow: [1960, 1980, 2000, 2026] };
 
 export function renderStoryChart(container, crossings, opts = {}) {
   const width = container.clientWidth;
@@ -47,7 +44,7 @@ export function renderStoryChart(container, crossings, opts = {}) {
   const shows = storyShows(crossings);
   const byId = new Map(shows.map((d) => [d.c.id, d]));
   const geo = storyGeometry(width, height, shows);
-  const { narrow, m, base, x, y } = geo;
+  const { narrow, m, base, x } = geo;
   const reduced = prefersReducedMotion();
   const DUR = reduced ? 0 : 900;
 
@@ -59,7 +56,6 @@ export function renderStoryChart(container, crossings, opts = {}) {
   // Layers, back to front
   const layer = (cls = "g-layer", hidden = true) => svg.append("g").attr("class", cls).style("opacity", hidden ? 0 : null);
   const gFocus = svg.append("g").attr("class", "g-period-focus");
-  const gYAxis = layer();
   const gRules = layer();
   const gMedians = layer("g-layer periods-layer");
   const gXAxis = layer("g-layer", false);
@@ -85,10 +81,6 @@ export function renderStoryChart(container, crossings, opts = {}) {
 
   // These never change between scenes.
   drawYearRules(gRules, { x, y1: m.top, y2: base });
-  drawValueAxis(gYAxis, {
-    y, ticks: y.ticks(narrow ? 5 : 8), x1: m.left, x2: width - m.right, labelX: m.left - 8,
-    title: "Years waited since the original run", titleY: m.top - 14,
-  });
 
   // Marks start hidden at the top, so they fall into place when first shown.
   shows.forEach((d) => { d.tx = x(d.year + 0.5); d.ty = m.top; setCircle(d, geo.r); d.shown = false; d.on = false; });
@@ -129,7 +121,7 @@ export function renderStoryChart(container, crossings, opts = {}) {
     find: (p, pointerType) => (layout === "arcs" ? arcFinder.find(p, pointerType)?.d ?? null : markFinder.find(p, pointerType)),
     highlight,
     // Dots show their playbill in the card; arcs and the first show have it on the chart.
-    html: (d, full) => crossingCard(d.c, "origin", { full, playbill: layout !== "arcs" && layout !== "one" }),
+    html: (d, full) => crossingCard(d.c, { full, playbill: layout !== "arcs" && layout !== "one" }),
     // The tooltip never covers a playbill: the arcs' thumbnails (there only
     // while shown) or the first show's (when it is not faded out).
     // Step text is avoided too, but a playbill is never the one to give way.
@@ -172,14 +164,13 @@ export function renderStoryChart(container, crossings, opts = {}) {
       layoutPile(shows, geo);
       drawXAxis(gXAxis, geo, DUR, { xs: x, ticks: narrow ? PILE_TICKS.narrow : PILE_TICKS.wide });
     } else if (spec.layout === "arcs") {
-      // A step with a labelled show keeps the top of the chart for its playbill.
-      const ceiling = (spec.notes || []).some((n) => n.playbill !== false) ? topBand(topThumbHeight) : 0;
-      const { xs, ticks } = layoutArcs([...shows, ...extras], geo, spec.years, ceiling);
+      // A step with a labelled show keeps the top of the chart for its playbill,
+      // below the band `spec.top` keeps empty.
+      const top = spec.top || 0;
+      const ceiling = (spec.notes || []).some((n) => n.playbill !== false) ? topBand(topThumbHeight, top) : 0;
+      const { xs, ticks } = layoutArcs([...shows, ...extras], { ...geo, m: { ...m, top: m.top + top } }, spec.years, ceiling);
       drawXAxis(gXAxis, geo, DUR, { xs, ticks });
       return xs;
-    } else if (spec.layout === "wait") {
-      layoutWait(shows, geo);
-      drawXAxis(gXAxis, geo, DUR, { xs: x, ticks: narrow ? WAIT_TICKS.narrow : WAIT_TICKS.wide });
     } else if (spec.layout === "cities") {
       drawCityLabels(gCities, layoutCities(shows, geo));
       drawXAxis(gXAxis, geo, DUR, { xs: x, ticks: [] });
@@ -207,25 +198,24 @@ export function renderStoryChart(container, crossings, opts = {}) {
     const pool = shows.filter((d) => (spec.focus ? d.shown : d.on));
     const groups = valuesByPeriod(pool, (d) => d.year, (d) => d.lag);
     groups.forEach((gr) => { gr.from = d3.min(pool.filter((d) => periodOf(d.year) === gr.period), (d) => d.year); });
-    const labels = layout === "arcs" ? drawMedianLabels(gMedians, { groups, x: xs, top: m.top, focus: spec.focus }) : [];
+    const top = m.top + (spec.top || 0);
+    const labels = layout === "arcs" ? drawMedianLabels(gMedians, { groups, x: xs, top, focus: spec.focus }) : [];
     const focused = layout === "arcs" && groups.find((gr) => gr.period.id === spec.focus && gr.values.length);
     drawPeriodFocus(gFocus, {
       span: focused ? [focused.from, focused.period.to] : null,
       label: labels.find((l) => l.id === spec.focus),
-      x: xs, y1: m.top - 6, y2: base + 28, dur: DUR,
+      x: xs, y1: top - 6, y2: base + 28, dur: DUR,
     });
-    if (layout !== "arcs") drawMedianBands(gMedians, { groups, x, y, top: m.top, narrow });
     if (spec.layout === "one") playbill.setShow(shows.find((d) => d.shown).c);
     playbill.move(spec.playbill || null, arc, arcPlaybillHeight(geo));
 
     // Which layers this layout uses.
     fade(gArc, spec.layout === "one" && !spec.bare);
     gXAxis.transition().duration(DUR / 2).style("opacity", spec.bare ? 0 : 1);
-    fade(gRules, spec.layout === "pile" || spec.layout === "wait");
+    fade(gRules, spec.layout === "pile");
     fade(gArcs, spec.layout === "arcs");
     fade(gThumbs, spec.layout === "arcs");
-    fade(gYAxis, spec.layout === "wait");
-    fade(gMedians, (spec.layout === "wait" || spec.layout === "arcs") && !!spec.medians);
+    fade(gMedians, spec.layout === "arcs" && !!spec.medians);
     fade(gCount, spec.layout === "pile");
     fade(gCities, spec.layout === "cities");
     // Named, so it runs alongside the baseline's move instead of cancelling it.
@@ -263,7 +253,7 @@ export function renderStoryChart(container, crossings, opts = {}) {
     if (layout === "arcs") {
       const litArcs = arcShows.filter((d) => d.on);
       const labelled = litArcs.filter((d) => noted.has(d.key || d.c.id));
-      const top = topThumbs(labelled, geo, { lit: litArcs, maxH: topThumbHeight, minH: thumbHeight });
+      const top = topThumbs(labelled, geo, { lit: litArcs, maxH: topThumbHeight, minH: thumbHeight, top: spec.top || 0 });
       const rest = labelled.filter((d) => !top.some((t) => t.d === d));
       thumbs = [...top, ...placeThumbs(rest, geo, thumbHeight, noted, top)];
     } else thumbs = [];

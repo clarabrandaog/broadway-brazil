@@ -1,24 +1,38 @@
-// The first show's playbill in the story chart. A labelled placeholder
-// until an image is set in config/images.js.
+// The first show's playbill in the story chart.
 //   setShow(crossing)         which show's playbill
 //   move(state, arc, height)  "large" and alone, "arc" resting on the arc,
 //                             or null (hidden)
-// (Playbills on the other arcs are thumbnails: see thumbs.js.)
+// Also drawPlaybillCard(), the image-or-placeholder card the thumbnails share.
 
 import { playbillFor } from "../../config/images.js";
 
 const PW = 200;
 const PH = 300;
 
-// Split a title into short lines for the placeholder.
-function wrap(text, max = 16) {
+// A title in at most four short lines; long words are cut.
+function wrap(text, max) {
   const lines = [];
-  for (const word of text.split(/\s+/)) {
+  for (const raw of text.split(/\s+/)) {
+    const word = raw.length > max ? `${raw.slice(0, max - 1)}…` : raw;
     const last = lines[lines.length - 1];
     if (last && (last + " " + word).length <= max) lines[lines.length - 1] = `${last} ${word}`;
     else lines.push(word);
   }
-  return lines.slice(0, 4);
+  return lines.length > 4 ? [...lines.slice(0, 3), "…"] : lines;
+}
+
+// Fills `card` (a <g>, top left at 0,0) with the playbill image, or a
+// placeholder with the title when there is none.
+export function drawPlaybillCard(card, { src, title, w, h, labelClass, lineH, max }) {
+  card.selectAll("*").remove();
+  if (src) {
+    card.append("image").attr("href", src).attr("width", w).attr("height", h).attr("preserveAspectRatio", "xMidYMid slice");
+    return;
+  }
+  card.append("rect").attr("class", "g-playbill-card").attr("width", w).attr("height", h).attr("rx", 3);
+  const lines = ["Playbill", ...wrap(title, max)];
+  lines.forEach((line, i) => card.append("text").attr("class", labelClass)
+    .attr("x", w / 2).attr("y", h / 2 + (i - (lines.length - 1) / 2) * lineH + lineH * 0.3).text(line));
 }
 
 export function createPlaybill(svg, geo, { reduced, dur }) {
@@ -27,22 +41,12 @@ export function createPlaybill(svg, geo, { reduced, dur }) {
     .attr("transform", `translate(${width / 2},${(m.top + base) / 2}) scale(0.6)`);
   let showId = null;
 
-  // What the playbill shows: the image for a show, or a placeholder with its title.
+  const card = g.append("g").attr("transform", `translate(${-PW / 2},${-PH / 2})`);
+
   function setShow(c) {
     if (c.id === showId) return;
     showId = c.id;
-    g.selectAll("*").remove();
-    const src = playbillFor(c.id);
-    if (src) {
-      g.append("image").attr("href", src).attr("x", -PW / 2).attr("y", -PH / 2)
-        .attr("width", PW).attr("height", PH).attr("preserveAspectRatio", "xMidYMid slice");
-      return;
-    }
-    g.append("rect").attr("class", "g-playbill-card").attr("x", -PW / 2).attr("y", -PH / 2)
-      .attr("width", PW).attr("height", PH).attr("rx", 4);
-    const lines = ["Playbill", ...wrap(c.title)];
-    const top = -6 - ((lines.length - 2) * 20) / 2;
-    lines.forEach((line, i) => g.append("text").attr("class", "g-playbill-label").attr("y", top + i * 20).text(line));
+    drawPlaybillCard(card, { src: playbillFor(c.id), title: c.title, w: PW, h: PH, labelClass: "g-playbill-label", lineH: 20, max: 16 });
   }
 
   let current = null;

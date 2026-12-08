@@ -13,17 +13,18 @@ export const SCENES = {
   // The first show: its playbill large on its own, then zooming out onto the
   // arc between New York 1956 and Rio 1962.
   1: { layout: "one", show: is("my-fair-lady"),
-       phases: [{ at: 0, bare: true, playbill: "large" }, { at: 0.5, playbill: "arc" }] },
+       phases: [{ at: 0, bare: true, playbill: "large" }, { at: 0.25, playbill: "arc" }] },
   2: { layout: "pile", show: openedBy(1999), outline: ["my-fair-lady"],
        notes: [{ id: "my-fair-lady", text: "My Fair Lady", dx: 0, dy: -14, anchor: "start" }] },
   3: { layout: "pile", show: (c) => openedBy(1999)(c) || c.id === "les-miserables", lit: is("les-miserables"),
        outline: ["les-miserables"], notes: [{ id: "les-miserables", text: "Les Misérables, 2001", dx: 0, dy: -14, anchor: "middle" }] },
   4: { layout: "pile", show: openedBy(2009), lit: openedIn(2000, 2009), outline: ["les-miserables"] },
   5: { layout: "pile", show: openedBy(2026), lit: openedIn(2010, 2026) },
-  // Steps 6 to 11 and 13: every show as an arc, like the first one. (The "wait"
-  // layout, dots at the height of their wait, is kept for later.)
+  // From here on, every show as an arc, like the first one.
   // As the card scrolls past: all periods, then each one in turn, boxed.
-  6: { layout: "arcs", show: opened, medians: true,
+  // `cardOnTop`: on phones its card holds at the top of the screen, and the
+  // chart keeps clear of it.
+  6: { layout: "arcs", show: opened, medians: true, cardOnTop: true,
        phases: [
          { at: 0 },
          { at: 0.25, focus: "pre", lit: openedBy(1999) },
@@ -56,11 +57,10 @@ export const SCENES = {
         show: (c) => opened(c) && c.originYear >= 2001, lit: is("yank"),
         notes: [{ id: "yank", text: "Yank!, 2018", dx: 0, dy: -6, anchor: "middle" }] },
   12: { layout: "cities", show: opened },
-  // The close, in three beats as the card scrolls: the shows announced and
-  // still waiting (`waiting`: dashed arcs up to today) beside the first
-  // crossing, every crossing at once, then only the first crossing and the
-  // show the next one is waiting for, The Devil Wears Prada.
-  13: { layout: "arcs", show: opened,
+  // The close, in three beats: the shows still waiting (dashed arcs up to
+  // today) beside the first crossing; every crossing; then only My Fair Lady
+  // and The Devil Wears Prada.
+  13: { layout: "arcs", show: opened, cardOnTop: true,
         phases: [
           { at: 0, lit: is("my-fair-lady"), waiting: true,
             notes: [

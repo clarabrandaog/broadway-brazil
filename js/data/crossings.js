@@ -7,7 +7,7 @@ export const NOW_YEAR = 2026;
 export const VENUE_GROUPS = ["Broadway", "Off-Broadway", "West End & elsewhere"];
 
 // The three periods the story compares, by year of Brazilian opening.
-export const PERIODS = [
+const PERIODS = [
   { id: "pre", label: "Before 2000", from: -Infinity, to: 1999 },
   { id: "mid", label: "2000–2009", from: 2000, to: 2009 },
   { id: "now", label: "2010–2026", from: 2010, to: 2026 },
@@ -31,21 +31,14 @@ export function periodOf(year) {
   return PERIODS.find((p) => year >= p.from && year <= p.to);
 }
 
-// The year the wait is counted from: the original commercial run, or the
-// first staging of any kind.
-export function originOf(c, basis) {
-  return basis === "first_staged" ? c.firstStagedYear : c.originYear;
-}
-
-// Whole years from the chosen origin to the Brazilian opening; null if it never opened.
-export function lagOf(c, basis) {
-  const end = c.opened ? c.opened.year : null;
-  return end === null ? null : end - originOf(c, basis);
+// Whole years from the original run to the Brazilian opening; null if it never opened.
+export function lagOf(c) {
+  return c.opened ? c.opened.year - c.originYear : null;
 }
 
 // Years a show that never opened has been waiting so far.
-export function waitSoFar(c, basis) {
-  return NOW_YEAR - originOf(c, basis);
+export function waitSoFar(c) {
+  return NOW_YEAR - c.originYear;
 }
 
 // Group values by period: [{ period, values }], each list sorted low to high.

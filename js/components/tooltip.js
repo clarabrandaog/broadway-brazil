@@ -1,6 +1,8 @@
 // The one tooltip on the page (#tooltip). Hover previews it; click or tap
 // pins it so its links can be clicked. Escape or the close button unpins it.
 
+import { clamp } from "../lib/math.js";
+
 const el = document.getElementById("tooltip");
 let pinned = false;
 let onUnpin = null;
@@ -20,8 +22,8 @@ const GAP = 8; // from anything it must not cover
 function place(x, y, avoid = [], keep = null, h = el.offsetHeight) {
   const w = el.offsetWidth;
   const own = el.offsetHeight;
-  const clampX = (l) => Math.max(EDGE, Math.min(window.innerWidth - w - EDGE, l));
-  const clampY = (t) => Math.max(EDGE, Math.min(window.innerHeight - h - EDGE, t));
+  const clampX = (l) => clamp(l, EDGE, window.innerWidth - w - EDGE);
+  const clampY = (t) => clamp(t, EDGE, window.innerHeight - h - EDGE);
   // How much of the rectangles a tooltip at (l, t) would cover, in px²,
   // each scaled by its weight (default 1).
   const covered = (l, t, list = avoid) => d3.sum(list, (r) => (r.weight ?? 1) *
